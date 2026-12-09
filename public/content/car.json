@@ -1,0 +1,1073 @@
+{
+ "title": "Explora el coche",
+ "systems": [
+  {
+   "id": "carroceria",
+   "name": "Carrocería"
+  },
+  {
+   "id": "motor",
+   "name": "Motor"
+  },
+  {
+   "id": "admision",
+   "name": "Admisión"
+  },
+  {
+   "id": "combustible",
+   "name": "Combustible"
+  },
+  {
+   "id": "encendido",
+   "name": "Encendido"
+  },
+  {
+   "id": "escape",
+   "name": "Escape"
+  },
+  {
+   "id": "enfriamiento",
+   "name": "Enfriamiento"
+  },
+  {
+   "id": "lubricacion",
+   "name": "Lubricación"
+  },
+  {
+   "id": "electrico",
+   "name": "Eléctrico"
+  },
+  {
+   "id": "transmision",
+   "name": "Transmisión"
+  }
+ ],
+ "parts": [
+  {
+   "id": "carroceria",
+   "system": "carroceria",
+   "name": "Carrocería",
+   "short": "La «caja» que protege a los pasajeros y sostiene todas las piezas.",
+   "how": "Es una estructura de láminas de acero soldadas. Abajo lleva puntos de apoyo para el motor, la suspensión y el tanque. Adelante deja un hueco, el compartimento del motor, que se cubre con el cofre.",
+   "works": [
+    {
+     "id": "cofre",
+     "rel": "cubre el compartimento del motor"
+    },
+    {
+     "id": "ruedas",
+     "rel": "la sostienen a través de la suspensión"
+    }
+   ],
+   "tech": "Acero de alta resistencia; en coches recientes, algunas partes de aluminio"
+  },
+  {
+   "id": "cofre",
+   "system": "carroceria",
+   "name": "Cofre",
+   "short": "La tapa que se levanta para ver el motor.",
+   "how": "Gira sobre dos bisagras junto al parabrisas. Al abrirlo queda expuesto todo el compartimento del motor: tócalo para abrirlo o cerrarlo.",
+   "works": [
+    {
+     "id": "carroceria",
+     "rel": "forma parte de ella"
+    },
+    {
+     "id": "bloque",
+     "rel": "lo cubre y protege"
+    }
+   ],
+   "tech": "Una lámina con refuerzos por dentro"
+  },
+  {
+   "id": "bloque",
+   "system": "motor",
+   "name": "Bloque del motor",
+   "short": "La pieza más grande del motor: dentro están los cilindros donde arde la gasolina.",
+   "how": "Es una pieza de hierro o aluminio fundido con cuatro huecos en fila: los cilindros. En cada uno sube y baja un pistón. Por dentro corren conductos para el agua que lo enfría y para el aceite. Toca «Abrir el bloque» para ver lo que hay dentro.",
+   "works": [
+    {
+     "id": "pistones",
+     "rel": "se deslizan dentro de sus cilindros"
+    },
+    {
+     "id": "culata",
+     "rel": "lo cierra por arriba"
+    },
+    {
+     "id": "carter-aceite",
+     "rel": "lo cierra por abajo"
+    },
+    {
+     "id": "bomba-agua",
+     "rel": "le hace circular agua"
+    }
+   ],
+   "tech": "Cuatro cilindros en línea, unos 1.6 a 2.0 litros en total",
+   "today": "Es la misma idea que el cilindro de 1908, pero los cuatro van en una sola pieza.",
+   "book": "cilindro"
+  },
+  {
+   "id": "culata",
+   "system": "motor",
+   "name": "Culata y tapa de válvulas",
+   "short": "La «tapa» del motor: cierra los cilindros y guarda las válvulas.",
+   "how": "Se atornilla encima del bloque con una junta. Dentro lleva los conductos por donde entra el aire y salen los gases, las válvulas que los abren y cierran, y el árbol de levas que las mueve. Arriba, la tapa de válvulas guarda el aceite.",
+   "works": [
+    {
+     "id": "bloque",
+     "rel": "lo cierra por arriba"
+    },
+    {
+     "id": "valvulas",
+     "rel": "las aloja"
+    },
+    {
+     "id": "arbol-levas",
+     "rel": "lo sostiene arriba"
+    },
+    {
+     "id": "bujias",
+     "rel": "tienen su rosca en ella"
+    }
+   ],
+   "tech": "Aluminio; 16 válvulas en un motor moderno de 4 cilindros",
+   "today": "En 1908 las válvulas solían ir de lado (motor de válvulas laterales); hoy van en la culata, sobre el pistón.",
+   "book": "valvulas-y-arbol-de-levas"
+  },
+  {
+   "id": "banda",
+   "system": "motor",
+   "name": "Banda de distribución",
+   "short": "Una banda dentada que hace girar el árbol de levas al ritmo del cigüeñal.",
+   "how": "Une la polea del cigüeñal con la del árbol de levas. Como la polea de levas es el doble de grande, el árbol gira a la mitad de vueltas: cada válvula se abre una vez cada dos vueltas, justo lo que pide el ciclo de cuatro tiempos.",
+   "works": [
+    {
+     "id": "ciguenal",
+     "rel": "la mueve"
+    },
+    {
+     "id": "arbol-levas",
+     "rel": "recibe su giro"
+    },
+    {
+     "id": "bomba-agua",
+     "rel": "en muchos motores también la mueve"
+    }
+   ],
+   "tech": "Se cambia cada 60 000 a 100 000 km; algunos motores usan cadena"
+  },
+  {
+   "id": "pistones",
+   "system": "motor",
+   "name": "Pistones",
+   "short": "Los «émbolos» que la explosión empuja hacia abajo.",
+   "how": "Cada pistón sube y baja dentro de su cilindro. Al bajar en la admisión aspira la mezcla; al subir la comprime; la explosión lo empuja hacia abajo con fuerza; al volver a subir expulsa los gases. Sus anillos sellan contra la pared.",
+   "works": [
+    {
+     "id": "bielas",
+     "rel": "les pasan su empuje"
+    },
+    {
+     "id": "valvulas",
+     "rel": "trabajan a su ritmo"
+    },
+    {
+     "id": "bujias",
+     "rel": "encienden la mezcla sobre ellos"
+    },
+    {
+     "id": "bloque",
+     "rel": "se deslizan en sus cilindros"
+    }
+   ],
+   "tech": "Aluminio; carrera de unos 8 cm",
+   "today": "En 1908 eran de hierro fundido, mucho más pesados.",
+   "book": "piston",
+   "internal": true
+  },
+  {
+   "id": "bielas",
+   "system": "motor",
+   "name": "Bielas",
+   "short": "Las barras que unen cada pistón con el cigüeñal.",
+   "how": "La cabeza pequeña de la biela gira sobre el perno del pistón; la grande abraza el codo del cigüeñal. Así el vaivén del pistón se convierte en giro.",
+   "works": [
+    {
+     "id": "pistones",
+     "rel": "reciben su empuje"
+    },
+    {
+     "id": "ciguenal",
+     "rel": "lo hacen girar"
+    }
+   ],
+   "tech": "Acero forjado; tapa atornillada en la cabeza grande",
+   "book": "ciguenal-y-volante",
+   "internal": true
+  },
+  {
+   "id": "ciguenal",
+   "system": "motor",
+   "name": "Cigüeñal",
+   "short": "El eje que convierte el sube y baja de los pistones en giro.",
+   "how": "Tiene cuatro codos, uno por cilindro, repartidos para que siempre haya un pistón empujando. En un extremo lleva el volante, que suaviza el giro y engrana con la marcha; en el otro, la polea que mueve la banda.",
+   "works": [
+    {
+     "id": "bielas",
+     "rel": "lo hacen girar"
+    },
+    {
+     "id": "banda",
+     "rel": "la mueve"
+    },
+    {
+     "id": "caja",
+     "rel": "le entrega el giro"
+    },
+    {
+     "id": "marcha",
+     "rel": "lo hace girar al arrancar"
+    }
+   ],
+   "tech": "Codos a 0°, 180°, 180° y 0°; orden de encendido 1-3-4-2",
+   "book": "ciguenal-y-volante",
+   "internal": true
+  },
+  {
+   "id": "arbol-levas",
+   "system": "motor",
+   "name": "Árbol de levas",
+   "short": "Un eje con jorobas que abre cada válvula en el momento justo.",
+   "how": "Gira a la mitad de vueltas que el cigüeñal, movido por la banda. Cada leva tiene una joroba: cuando pasa sobre una válvula la empuja y la abre; cuando sigue de largo, un resorte la vuelve a cerrar.",
+   "works": [
+    {
+     "id": "banda",
+     "rel": "lo hace girar"
+    },
+    {
+     "id": "valvulas",
+     "rel": "las empuja"
+    }
+   ],
+   "tech": "Gira a la mitad de vueltas del cigüeñal",
+   "today": "Hoy suele ir arriba de la culata y puede adelantar o atrasar su giro.",
+   "book": "valvulas-y-arbol-de-levas",
+   "internal": true
+  },
+  {
+   "id": "valvulas",
+   "system": "motor",
+   "name": "Válvulas",
+   "short": "Las «puertas» de cada cilindro: una deja entrar aire y gasolina, otra deja salir los gases.",
+   "how": "Cada cilindro tiene válvulas de admisión y de escape. Las levas las abren y unos resortes las cierran. Se abren una sola vez cada dos vueltas del cigüeñal, sincronizadas con el pistón.",
+   "works": [
+    {
+     "id": "arbol-levas",
+     "rel": "las abre"
+    },
+    {
+     "id": "multiple-admision",
+     "rel": "les trae el aire"
+    },
+    {
+     "id": "multiple-escape",
+     "rel": "recibe lo que dejan salir"
+    },
+    {
+     "id": "pistones",
+     "rel": "trabajan a su ritmo"
+    }
+   ],
+   "tech": "Cuatro por cilindro: dos de admisión y dos de escape",
+   "book": "valvulas-y-arbol-de-levas",
+   "internal": true
+  },
+  {
+   "id": "filtro-aire",
+   "system": "admision",
+   "name": "Filtro de aire",
+   "short": "Limpia el aire antes de que entre al motor.",
+   "how": "El aire entra por una toma al frente del coche y pasa por un papel plegado que atrapa polvo y arena. Sin él, el polvo rayaría los cilindros como una lija.",
+   "works": [
+    {
+     "id": "mariposa",
+     "rel": "le manda el aire limpio"
+    }
+   ],
+   "tech": "Se cambia cada 15 000 a 30 000 km"
+  },
+  {
+   "id": "mariposa",
+   "system": "admision",
+   "name": "Cuerpo de aceleración (mariposa)",
+   "short": "La «llave» del aire: decide cuánto aire entra al motor.",
+   "how": "Dentro hay un disco que gira. Cuando pisas el acelerador, se abre y entra más aire; la computadora mide ese aire y manda la gasolina justa. Es el heredero de la mariposa del carburador de 1908.",
+   "works": [
+    {
+     "id": "filtro-aire",
+     "rel": "le llega aire limpio"
+    },
+    {
+     "id": "multiple-admision",
+     "rel": "le pasa el aire"
+    },
+    {
+     "id": "ecu",
+     "rel": "le dice cuánto abrir"
+    }
+   ],
+   "tech": "Hoy lo mueve un motor eléctrico, no un cable",
+   "today": "En 1908 estaba dentro del carburador, junto al chorro de gasolina.",
+   "book": "carburador"
+  },
+  {
+   "id": "multiple-admision",
+   "system": "admision",
+   "name": "Múltiple de admisión",
+   "short": "Los tubos que reparten el aire a cada cilindro.",
+   "how": "Del cuerpo de aceleración sale una cámara con cuatro tubos, uno hacia cada cilindro. Su largo y forma ayudan a que el aire entre con más impulso.",
+   "works": [
+    {
+     "id": "mariposa",
+     "rel": "recibe su aire"
+    },
+    {
+     "id": "valvulas",
+     "rel": "lleva el aire hasta ellas"
+    },
+    {
+     "id": "inyectores",
+     "rel": "rocían gasolina en él o junto a él"
+    }
+   ],
+   "tech": "Plástico reforzado o aluminio"
+  },
+  {
+   "id": "tanque",
+   "system": "combustible",
+   "name": "Tanque de gasolina",
+   "short": "Guarda la gasolina, normalmente bajo los asientos traseros.",
+   "how": "Va en la parte más protegida del coche. Por dentro lleva la bomba y un flotador que mide el nivel para el indicador del tablero.",
+   "works": [
+    {
+     "id": "bomba-gasolina",
+     "rel": "lleva la bomba dentro"
+    }
+   ],
+   "tech": "40 a 60 litros; cada litro guarda unos 8.9 kWh de energía",
+   "book": "del-motor-de-1908-al-coche-de-hoy"
+  },
+  {
+   "id": "bomba-gasolina",
+   "system": "combustible",
+   "name": "Bomba de gasolina",
+   "short": "Empuja la gasolina del tanque hasta el motor.",
+   "how": "Es una pequeña bomba eléctrica sumergida en el tanque. La gasolina sube por una tubería metálica que corre bajo el coche hasta el riel de inyectores, a varios bares de presión.",
+   "works": [
+    {
+     "id": "tanque",
+     "rel": "va sumergida en él"
+    },
+    {
+     "id": "inyectores",
+     "rel": "les manda gasolina a presión"
+    },
+    {
+     "id": "bateria",
+     "rel": "le da electricidad"
+    }
+   ],
+   "tech": "3 a 4 bares en inyección indirecta",
+   "today": "En 1908 bastaba la gravedad: el tanque iba más alto que el carburador."
+  },
+  {
+   "id": "inyectores",
+   "system": "combustible",
+   "name": "Riel e inyectores",
+   "short": "Rocían la gasolina en gotitas finísimas, en la cantidad exacta.",
+   "how": "El riel es un tubo que reparte la gasolina a cuatro inyectores. Cada inyector es una válvula eléctrica: la computadora lo abre unas milésimas de segundo y sale un chorro pulverizado que se mezcla con el aire.",
+   "works": [
+    {
+     "id": "bomba-gasolina",
+     "rel": "les llega la gasolina"
+    },
+    {
+     "id": "ecu",
+     "rel": "les dice cuánto abrir"
+    },
+    {
+     "id": "multiple-admision",
+     "rel": "rocían en él o en el cilindro"
+    }
+   ],
+   "tech": "Abren de 2 a 20 milésimas de segundo por ciclo",
+   "today": "Reemplazaron al carburador a fines de los años ochenta.",
+   "book": "carburador"
+  },
+  {
+   "id": "bobinas",
+   "system": "encendido",
+   "name": "Bobinas",
+   "short": "Convierten los 12 voltios de la batería en miles de voltios para la chispa.",
+   "how": "Hay una bobina sobre cada bujía. Cuando la computadora corta la corriente de su devanado primario, en el secundario aparece un pulso de alto voltaje que salta a la bujía.",
+   "works": [
+    {
+     "id": "bateria",
+     "rel": "les da corriente"
+    },
+    {
+     "id": "ecu",
+     "rel": "les dice cuándo disparar"
+    },
+    {
+     "id": "bujias",
+     "rel": "les mandan el alto voltaje"
+    }
+   ],
+   "tech": "Más de 20 000 voltios por chispa",
+   "today": "En 1908 había una sola bobina con vibrador y un distribuidor.",
+   "book": "encendido"
+  },
+  {
+   "id": "bujias",
+   "system": "encendido",
+   "name": "Bujías",
+   "short": "Hacen saltar la chispa que enciende la mezcla dentro del cilindro.",
+   "how": "Se atornillan en la culata con la punta dentro del cilindro. El alto voltaje de la bobina salta entre sus dos electrodos justo antes de que el pistón llegue arriba.",
+   "works": [
+    {
+     "id": "bobinas",
+     "rel": "les dan el alto voltaje"
+    },
+    {
+     "id": "pistones",
+     "rel": "encienden la mezcla sobre ellos"
+    },
+    {
+     "id": "culata",
+     "rel": "van atornilladas en ella"
+    }
+   ],
+   "tech": "Una por cilindro; se cambian cada 30 000 a 100 000 km",
+   "today": "La pieza casi no cambió desde 1908.",
+   "book": "ciclo-de-cuatro-tiempos",
+   "internal": true
+  },
+  {
+   "id": "ecu",
+   "system": "encendido",
+   "name": "Computadora del motor (ECU)",
+   "short": "El «cerebro»: decide cuánta gasolina inyectar y cuándo dar la chispa.",
+   "how": "Lee sensores (aire que entra, temperatura, oxígeno en el escape, posición del cigüeñal y del pedal) y, miles de veces por minuto, calcula cuánto tiempo abrir los inyectores y cuándo disparar cada bobina.",
+   "works": [
+    {
+     "id": "inyectores",
+     "rel": "les ordena"
+    },
+    {
+     "id": "bobinas",
+     "rel": "les ordena"
+    },
+    {
+     "id": "mariposa",
+     "rel": "la abre"
+    },
+    {
+     "id": "bateria",
+     "rel": "le da energía"
+    }
+   ],
+   "tech": "Hace sus cálculos varias veces en cada vuelta del motor",
+   "today": "No existía en 1908: todo era mecánico."
+  },
+  {
+   "id": "multiple-escape",
+   "system": "escape",
+   "name": "Múltiple de escape",
+   "short": "Junta los gases calientes de los cuatro cilindros.",
+   "how": "Recibe los gases que salen por las válvulas de escape, a más de 700 °C, y los une en un solo tubo hacia el catalizador.",
+   "works": [
+    {
+     "id": "valvulas",
+     "rel": "recibe lo que dejan salir"
+    },
+    {
+     "id": "catalizador",
+     "rel": "le manda los gases"
+    }
+   ],
+   "tech": "Hierro fundido o acero inoxidable"
+  },
+  {
+   "id": "catalizador",
+   "system": "escape",
+   "name": "Catalizador",
+   "short": "Limpia los gases: convierte los más dañinos en otros menos nocivos.",
+   "how": "Es un panal de cerámica recubierto de metales como platino y rodio. Al pasar los gases calientes, el monóxido de carbono y otros contaminantes reaccionan y salen como dióxido de carbono, agua y nitrógeno.",
+   "works": [
+    {
+     "id": "multiple-escape",
+     "rel": "recibe sus gases"
+    },
+    {
+     "id": "silenciador",
+     "rel": "le pasa los gases limpios"
+    },
+    {
+     "id": "ecu",
+     "rel": "ajusta la mezcla según el sensor de oxígeno"
+    }
+   ],
+   "tech": "De tres vías: CO, hidrocarburos y óxidos de nitrógeno",
+   "today": "No existía en 1908; es obligatorio desde los años noventa en México."
+  },
+  {
+   "id": "silenciador",
+   "system": "escape",
+   "name": "Silenciador",
+   "short": "Apaga el ruido de las explosiones antes de que los gases salgan.",
+   "how": "Dentro tiene cámaras y tubos perforados donde las ondas de presión rebotan y se cancelan. Luego los gases salen por el tubo de escape trasero.",
+   "works": [
+    {
+     "id": "catalizador",
+     "rel": "recibe sus gases"
+    }
+   ],
+   "tech": "Ubicado al final, bajo la cajuela"
+  },
+  {
+   "id": "radiador",
+   "system": "enfriamiento",
+   "name": "Radiador",
+   "short": "Enfría el agua caliente del motor con el aire.",
+   "how": "Es un panal de tubitos y aletas delgadas al frente del coche. El agua caliente pasa por los tubos; el aire que entra al avanzar, o que jala el ventilador, se lleva el calor.",
+   "works": [
+    {
+     "id": "termostato",
+     "rel": "le manda el agua caliente"
+    },
+    {
+     "id": "bomba-agua",
+     "rel": "le devuelve el agua fría"
+    },
+    {
+     "id": "ventilador",
+     "rel": "le jala aire"
+    }
+   ],
+   "tech": "Aluminio; mezcla de agua y anticongelante",
+   "book": "refrigeracion"
+  },
+  {
+   "id": "bomba-agua",
+   "system": "enfriamiento",
+   "name": "Bomba de agua",
+   "short": "Hace circular el agua entre el motor y el radiador.",
+   "how": "Una pequeña turbina, movida por la banda, empuja el agua fría hacia los conductos del bloque y la culata, donde recoge el calor.",
+   "works": [
+    {
+     "id": "banda",
+     "rel": "la mueve"
+    },
+    {
+     "id": "bloque",
+     "rel": "le manda agua"
+    },
+    {
+     "id": "radiador",
+     "rel": "recibe de él el agua fría"
+    }
+   ],
+   "tech": "Mueve más de 100 litros por minuto a alta velocidad",
+   "today": "En 1908 era una bomba de engranes.",
+   "book": "refrigeracion"
+  },
+  {
+   "id": "termostato",
+   "system": "enfriamiento",
+   "name": "Termostato",
+   "short": "Una válvula que deja pasar el agua al radiador solo cuando el motor ya se calentó.",
+   "how": "Lleva una cápsula de cera que se dilata con el calor. Con el motor frío está cerrado para que se caliente rápido; a unos 90 °C se abre y el agua va al radiador.",
+   "works": [
+    {
+     "id": "culata",
+     "rel": "recibe de ella el agua caliente"
+    },
+    {
+     "id": "radiador",
+     "rel": "le manda el agua"
+    }
+   ],
+   "tech": "Abre alrededor de 88 a 95 °C"
+  },
+  {
+   "id": "ventilador",
+   "system": "enfriamiento",
+   "name": "Ventilador",
+   "short": "Jala aire a través del radiador cuando el coche va despacio.",
+   "how": "Es un ventilador eléctrico detrás del radiador. La computadora lo enciende solo cuando el agua pasa de cierta temperatura, por ejemplo en el tráfico.",
+   "works": [
+    {
+     "id": "radiador",
+     "rel": "le jala aire"
+    },
+    {
+     "id": "ecu",
+     "rel": "lo enciende"
+    }
+   ],
+   "tech": "Eléctrico, de 200 a 400 watts",
+   "today": "En 1908 lo movía una banda todo el tiempo.",
+   "book": "refrigeracion"
+  },
+  {
+   "id": "carter-aceite",
+   "system": "lubricacion",
+   "name": "Cárter de aceite",
+   "short": "La charola bajo el motor donde se junta el aceite.",
+   "how": "Cierra el bloque por abajo. El aceite que lubricó las piezas escurre hasta aquí, se enfría un poco y la bomba lo vuelve a tomar.",
+   "works": [
+    {
+     "id": "bloque",
+     "rel": "lo cierra por abajo"
+    },
+    {
+     "id": "bomba-aceite",
+     "rel": "toma de aquí el aceite"
+    }
+   ],
+   "tech": "Unos 4 litros de aceite",
+   "book": "carter"
+  },
+  {
+   "id": "bomba-aceite",
+   "system": "lubricacion",
+   "name": "Bomba de aceite",
+   "short": "Empuja el aceite a presión a todas las piezas que rozan.",
+   "how": "La mueve el cigüeñal. Toma aceite del cárter, lo pasa por el filtro y lo manda por conductos taladrados hasta los cojinetes del cigüeñal, las bielas y el árbol de levas.",
+   "works": [
+    {
+     "id": "carter-aceite",
+     "rel": "toma de él el aceite"
+    },
+    {
+     "id": "filtro-aceite",
+     "rel": "le manda el aceite"
+    },
+    {
+     "id": "ciguenal",
+     "rel": "la mueve"
+    }
+   ],
+   "tech": "2 a 5 bares de presión",
+   "today": "En 1908 casi todo se lubricaba por barboteo, sin bomba.",
+   "book": "lubricacion",
+   "internal": true
+  },
+  {
+   "id": "filtro-aceite",
+   "system": "lubricacion",
+   "name": "Filtro de aceite",
+   "short": "Atrapa la suciedad y las limaduras del aceite.",
+   "how": "Es un bote con papel filtrante por dentro. Todo el aceite que manda la bomba lo atraviesa antes de llegar a las piezas.",
+   "works": [
+    {
+     "id": "bomba-aceite",
+     "rel": "recibe su aceite"
+    }
+   ],
+   "tech": "Se cambia junto con el aceite, cada 5 000 a 10 000 km"
+  },
+  {
+   "id": "bateria",
+   "system": "electrico",
+   "name": "Batería",
+   "short": "Guarda electricidad para arrancar el motor y alimentar el coche apagado.",
+   "how": "Seis celdas de plomo y ácido dan 12 voltios. Al arrancar entrega una corriente enorme a la marcha; con el motor encendido, el alternador la recarga.",
+   "works": [
+    {
+     "id": "marcha",
+     "rel": "le da corriente para arrancar"
+    },
+    {
+     "id": "alternador",
+     "rel": "la recarga"
+    },
+    {
+     "id": "bobinas",
+     "rel": "les da corriente"
+    },
+    {
+     "id": "ecu",
+     "rel": "le da energía"
+    }
+   ],
+   "tech": "12 voltios, unos 50 amperes-hora",
+   "today": "En 1908 la batería solo alimentaba el encendido: el motor se arrancaba con manivela.",
+   "book": "encendido"
+  },
+  {
+   "id": "alternador",
+   "system": "electrico",
+   "name": "Alternador",
+   "short": "Genera electricidad mientras el motor gira.",
+   "how": "Lo mueve la banda de accesorios. Dentro, un imán que gira frente a bobinas produce corriente que recarga la batería y alimenta luces, radio y computadora.",
+   "works": [
+    {
+     "id": "bateria",
+     "rel": "la recarga"
+    },
+    {
+     "id": "ciguenal",
+     "rel": "lo mueve por medio de una banda"
+    }
+   ],
+   "tech": "Entre 13.5 y 14.5 voltios de salida"
+  },
+  {
+   "id": "marcha",
+   "system": "electrico",
+   "name": "Marcha (motor de arranque)",
+   "short": "Un motor eléctrico que hace girar el motor para encenderlo.",
+   "how": "Al girar la llave, un piñón sale y engrana con el volante del cigüeñal. La marcha lo hace girar unas cuantas vueltas hasta que las explosiones toman el relevo.",
+   "works": [
+    {
+     "id": "bateria",
+     "rel": "le da corriente"
+    },
+    {
+     "id": "ciguenal",
+     "rel": "lo hace girar por el volante"
+    }
+   ],
+   "tech": "Más de 100 amperes durante unos segundos",
+   "today": "En 1908 el conductor arrancaba girando una manivela al frente del coche."
+  },
+  {
+   "id": "caja",
+   "system": "transmision",
+   "name": "Caja de velocidades",
+   "short": "Cambia la relación entre el giro del motor y el de las ruedas.",
+   "how": "Con engranes de distintos tamaños, deja que el motor gire rápido aunque el coche vaya lento (primera) o que vaya rápido sin forzar el motor (quinta). Dentro lleva el diferencial, que reparte el giro a las dos ruedas.",
+   "works": [
+    {
+     "id": "ciguenal",
+     "rel": "recibe su giro por el embrague"
+    },
+    {
+     "id": "flechas",
+     "rel": "les entrega el giro"
+    }
+   ],
+   "tech": "5 o 6 velocidades manuales o automática",
+   "book": "ciguenal-y-volante"
+  },
+  {
+   "id": "flechas",
+   "system": "transmision",
+   "name": "Flechas (semiejes)",
+   "short": "Llevan el giro de la caja a las ruedas delanteras.",
+   "how": "Son dos ejes con juntas flexibles en los extremos, que dejan que las ruedas suban, bajen y giren para dar vuelta mientras reciben el empuje.",
+   "works": [
+    {
+     "id": "caja",
+     "rel": "reciben su giro"
+    },
+    {
+     "id": "ruedas",
+     "rel": "las hacen girar"
+    }
+   ],
+   "tech": "Juntas homocinéticas en cada extremo"
+  },
+  {
+   "id": "ruedas",
+   "system": "transmision",
+   "name": "Ruedas",
+   "short": "Donde por fin el giro del motor empuja el coche.",
+   "how": "Las delanteras reciben el giro de las flechas y empujan contra el piso. Las cuatro llevan frenos y se apoyan en la suspensión.",
+   "works": [
+    {
+     "id": "flechas",
+     "rel": "las hacen girar"
+    },
+    {
+     "id": "carroceria",
+     "rel": "la sostienen"
+    }
+   ],
+   "tech": "Tracción delantera"
+  }
+ ],
+ "flows": [
+  {
+   "id": "aire",
+   "label": "Sigue el aire",
+   "color": "ink-blue",
+   "steps": [
+    {
+     "part": "filtro-aire",
+     "text": "El aire entra al frente y pasa por el filtro, que atrapa el polvo."
+    },
+    {
+     "part": "mariposa",
+     "text": "La mariposa decide cuánto aire entra: es lo que controla el acelerador."
+    },
+    {
+     "part": "multiple-admision",
+     "text": "El múltiple reparte el aire a los cuatro cilindros."
+    },
+    {
+     "part": "valvulas",
+     "text": "La válvula de admisión se abre y el aire entra al cilindro."
+    },
+    {
+     "part": "pistones",
+     "text": "El pistón comprime el aire con la gasolina; la chispa lo hace arder y empuja el pistón."
+    },
+    {
+     "part": "multiple-escape",
+     "text": "Los gases quemados salen por la válvula de escape al múltiple."
+    },
+    {
+     "part": "catalizador",
+     "text": "El catalizador limpia los gases más dañinos."
+    },
+    {
+     "part": "silenciador",
+     "text": "El silenciador apaga el ruido y los gases salen por atrás."
+    }
+   ]
+  },
+  {
+   "id": "combustible",
+   "label": "Sigue la gasolina",
+   "color": "ink-blue",
+   "steps": [
+    {
+     "part": "tanque",
+     "text": "La gasolina espera en el tanque, bajo los asientos traseros."
+    },
+    {
+     "part": "bomba-gasolina",
+     "text": "La bomba eléctrica la empuja por una tubería bajo el coche."
+    },
+    {
+     "part": "inyectores",
+     "text": "El riel la reparte y cada inyector la rocía en gotitas finísimas."
+    },
+    {
+     "part": "valvulas",
+     "text": "Mezclada con el aire, entra al cilindro por la válvula de admisión."
+    },
+    {
+     "part": "pistones",
+     "text": "Comprimida y encendida por la bujía, su energía empuja el pistón."
+    }
+   ]
+  },
+  {
+   "id": "energia",
+   "label": "Sigue la electricidad",
+   "color": "ink-blue",
+   "steps": [
+    {
+     "part": "bateria",
+     "text": "La batería guarda la electricidad: 12 voltios."
+    },
+    {
+     "part": "marcha",
+     "text": "Al arrancar, la marcha toma corriente y hace girar el motor."
+    },
+    {
+     "part": "ciguenal",
+     "text": "Con el motor encendido, el cigüeñal ya gira solo…"
+    },
+    {
+     "part": "alternador",
+     "text": "…y por una banda mueve el alternador, que genera electricidad."
+    },
+    {
+     "part": "ecu",
+     "text": "La computadora decide cuándo debe saltar cada chispa."
+    },
+    {
+     "part": "bobinas",
+     "text": "La bobina convierte 12 voltios en más de 20 000."
+    },
+    {
+     "part": "bujias",
+     "text": "La chispa salta en la bujía y enciende la mezcla."
+    }
+   ]
+  },
+  {
+   "id": "agua",
+   "label": "Sigue el agua",
+   "color": "water-hot",
+   "steps": [
+    {
+     "part": "bomba-agua",
+     "text": "La bomba de agua empuja el agua hacia el motor."
+    },
+    {
+     "part": "bloque",
+     "text": "El agua rodea los cilindros y se lleva su calor."
+    },
+    {
+     "part": "culata",
+     "text": "Sube por la culata, la parte más caliente."
+    },
+    {
+     "part": "termostato",
+     "text": "Si el motor ya está caliente, el termostato la deja pasar."
+    },
+    {
+     "part": "radiador",
+     "text": "En el radiador, el aire enfría el agua."
+    },
+    {
+     "part": "ventilador",
+     "text": "Si el coche va despacio, el ventilador ayuda a jalar aire."
+    },
+    {
+     "part": "bomba-agua",
+     "text": "El agua fría vuelve a la bomba y el ciclo se repite."
+    }
+   ]
+  }
+ ],
+ "tour": [
+  {
+   "part": "carroceria",
+   "text": "Así arranca un coche. Primero, giras la llave o aprietas el botón de encendido."
+  },
+  {
+   "part": "cofre",
+   "text": "Abramos el cofre para ver qué pasa dentro.",
+   "action": "openHood"
+  },
+  {
+   "part": "ecu",
+   "text": "La computadora despierta, revisa los sensores y prepara el arranque."
+  },
+  {
+   "part": "bateria",
+   "text": "La batería entrega una corriente enorme a la marcha."
+  },
+  {
+   "part": "marcha",
+   "text": "La marcha engrana con el volante y hace girar el cigüeñal.",
+   "action": "crank"
+  },
+  {
+   "part": "ciguenal",
+   "text": "Abramos el bloque: al girar el cigüeñal, los pistones suben y bajan.",
+   "action": "openBlock"
+  },
+  {
+   "part": "filtro-aire",
+   "text": "Los pistones aspiran aire limpio a través del filtro y la mariposa."
+  },
+  {
+   "part": "inyectores",
+   "text": "Los inyectores rocían la gasolina justa para ese aire."
+  },
+  {
+   "part": "bujias",
+   "text": "La bujía da la chispa: ¡la primera explosión!",
+   "action": "start"
+  },
+  {
+   "part": "pistones",
+   "text": "Las explosiones empujan los pistones; el motor ya gira solo y la marcha se suelta."
+  },
+  {
+   "part": "caja",
+   "text": "El giro pasa a la caja de velocidades…"
+  },
+  {
+   "part": "flechas",
+   "text": "…las flechas lo llevan a las ruedas…"
+  },
+  {
+   "part": "ruedas",
+   "text": "…y las ruedas empujan el coche. ¡En marcha!"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué pieza abre las válvulas en el momento justo?",
+   "answer": "arbol-levas",
+   "hint": "Gira a la mitad de vueltas que el cigüeñal y tiene jorobas."
+  },
+  {
+   "q": "¿Qué pieza enciende la mezcla dentro del cilindro?",
+   "answer": "bujias",
+   "hint": "Está atornillada en la culata, con la punta dentro del cilindro."
+  },
+  {
+   "q": "¿Dónde se enfría el agua caliente del motor?",
+   "answer": "radiador",
+   "hint": "Está al frente del coche, donde le pega el aire."
+  },
+  {
+   "q": "¿Qué pieza convierte el sube y baja de los pistones en giro?",
+   "answer": "ciguenal",
+   "hint": "Es un eje con codos, abajo del bloque."
+  },
+  {
+   "q": "¿Qué pieza decide cuánto aire entra cuando pisas el acelerador?",
+   "answer": "mariposa",
+   "hint": "Es el heredero de la mariposa del carburador."
+  },
+  {
+   "q": "¿Qué pieza limpia los gases del escape?",
+   "answer": "catalizador",
+   "hint": "Es un panal de cerámica con metales preciosos, bajo el coche."
+  },
+  {
+   "q": "¿Qué pieza recarga la batería mientras el motor gira?",
+   "answer": "alternador",
+   "hint": "La mueve una banda desde el cigüeñal."
+  },
+  {
+   "q": "¿Qué pieza hace girar el motor para encenderlo?",
+   "answer": "marcha",
+   "hint": "Es un motor eléctrico que engrana con el volante."
+  },
+  {
+   "q": "¿Qué pieza deja pasar el agua al radiador solo cuando el motor ya está caliente?",
+   "answer": "termostato",
+   "hint": "Tiene una cápsula de cera que se dilata."
+  },
+  {
+   "q": "¿Qué pieza rocía la gasolina en gotitas finísimas?",
+   "answer": "inyectores",
+   "hint": "La computadora los abre milésimas de segundo."
+  },
+  {
+   "q": "¿Dónde se junta el aceite debajo del motor?",
+   "answer": "carter-aceite",
+   "hint": "Es la charola que cierra el bloque por abajo."
+  },
+  {
+   "q": "¿Qué pieza lleva el giro de la caja a las ruedas delanteras?",
+   "answer": "flechas",
+   "hint": "Son dos ejes con juntas flexibles."
+  }
+ ],
+ "fromScene": {
+  "M-01": "bloque",
+  "M-02": "valvulas",
+  "M-03": "pistones",
+  "M-04": "ciguenal",
+  "M-05": "mariposa",
+  "M-06": "bobinas",
+  "M-07": "radiador",
+  "M-08": "bloque",
+  "C-01": "carroceria",
+  "C-02": "carroceria"
+ }
+}

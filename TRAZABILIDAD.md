@@ -102,6 +102,7 @@ Status: ✅ covered · ◐ partial (see note) · ⏳ F2, pending · ✋ needs ch
 
 ## Proposals (outside the document, marked as such)
 
+- **«Explora el coche»** (`src/explorer/*`, `public/content/car.json`): a 3D car with a hood that opens, an engine block that opens, Rayos X, 35 parts with a 3-layer card, 4 flows, a guided tour and a quiz; two-way links with the book (`fromScene`, `book`). Verified: every part opens its full card; enter/exit ×3 leaves `renderer.info.memory` unchanged.
 - Removable-part effects beyond the spark plug example (see RF-31).
 - `window.libro.debug()` for checking the acceptance criteria from the console.
 - In C-01, a part with no equivalent in the current powertrain shows that equivalent as a dashed blue outline.

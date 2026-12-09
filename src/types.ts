@@ -101,3 +101,31 @@ export interface GlossaryEntry {
   term: string;
   def: string;
 }
+
+// ---------- Explorador del coche (propuesta, fuera del documento original) ----------
+export interface CarPart {
+  id: string;
+  system: string;
+  name: string;
+  short: string; // «En una frase»
+  how: string; // «Cómo funciona»
+  works: { id: string; rel: string }[]; // «Con qué trabaja»
+  tech: string;
+  today?: string;
+  book?: string; // sección del libro
+  internal?: boolean; // dentro del bloque: visible al abrirlo
+}
+export interface CarStep {
+  part: string;
+  text: string;
+  action?: 'openHood' | 'openBlock' | 'crank' | 'start';
+}
+export interface CarData {
+  title: string;
+  systems: { id: string; name: string }[];
+  parts: CarPart[];
+  flows: { id: string; label: string; color: SceneFlow['color']; steps: CarStep[] }[];
+  tour: CarStep[];
+  quiz: { q: string; answer: string; hint: string }[];
+  fromScene: Record<string, string>;
+}

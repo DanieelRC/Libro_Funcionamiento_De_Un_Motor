@@ -13,6 +13,8 @@ export class Callouts {
   private linkNote: HTMLDivElement;
   private link: { from: string; to: string } | null = null;
   private scene: SceneBase | null = null;
+  /** Solo se muestran las llamadas de las piezas que pasan el filtro (explorador: un sistema). */
+  filter: ((id: string) => boolean) | null = null;
   private v = new THREE.Vector3();
   private c = new THREE.Vector3();
 
@@ -90,7 +92,7 @@ export class Callouts {
     const cy = (-this.c.y * 0.5 + 0.5) * h;
     const visible = s.root.scale.y > s.fitScale * 0.95 && Math.abs(s.root.rotation.x) < 0.15;
     for (const [id, l] of this.labels) {
-      const show = visible && s.isPresent(id);
+      const show = visible && s.isPresent(id) && (!this.filter || this.filter(id));
       l.btn.style.display = show ? '' : 'none';
       l.line.style.display = show ? '' : 'none';
       if (!show) continue;

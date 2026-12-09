@@ -43,6 +43,16 @@ The script estimates text density so that each scene page falls on the right-han
 - `public/content/figures/*.svg`: original ink illustrations (RF-02).
 - `public/content/glossary.json`: glossary (RF-10).
 
+## «Explora el coche» (proposal, beyond the requirements document)
+
+A separate mode (🚗 button in the top bar and on the home screen, or `#explorar` / `#explorar/<pieza>`): a modern 4-cylinder gasoline car on the table next to the book.
+
+- Open the hood, open the engine block (pistons, rods, crankshaft, camshaft, valves and spark plugs move with a single crank angle), Rayos X to see under the body, start the engine.
+- 35 parts in 10 systems. Each card has three layers: «En una frase», «Cómo funciona» and «Con qué trabaja» (chips that jump to the related part), plus a technical fact, «Hoy vs. 1908» and «Leer en el libro».
+- Learning aids: four animated flows (air, gasoline, electricity, water), the guided tour «Cómo arranca el coche» (13 steps) and «Pruébate» (12 questions answered by tapping the part).
+- Book scenes with an equivalent part show «🚗 Ver en el coche».
+- Content: `public/content/car.json`; code: `src/explorer/` (`CarScene` extends `SceneBase`).
+
 ## Adding a scene (RF-03)
 
 1. Add the entry to `scenes.json`, with `section` equal to the `{#id}` of the summary section.

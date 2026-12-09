@@ -35,6 +35,8 @@ export interface ToolbarHandlers {
   play(): void;
   fullscreen(): void;
   openBook(): void;
+  explore(): void;
+  toCar(): void;
   continueAt(): void;
 }
 
@@ -47,6 +49,9 @@ export class Toolbar implements CardView {
   private btn3d: HTMLButtonElement;
   private panel: HTMLElement;
   private card: HTMLElement;
+  private carBtn!: HTMLButtonElement;
+  private startCarBtn!: HTMLButtonElement;
+  private fromScene: Record<string, string> = {};
   private gloss: HTMLElement;
   private hint: HTMLButtonElement;
   private start: HTMLDivElement;
@@ -65,6 +70,7 @@ export class Toolbar implements CardView {
       button('☰ <span class="label-long">Índice</span>', 'chip', h.toc, 'Índice, páginas con 3D y glosario'),
       (this.where = el('div', 'where')),
       el('div', 'spacer'),
+      (this.carBtn = button('🚗 <span class="label-long">Explorar el coche</span>', 'chip blue', h.explore, 'Explorar el coche en 3D')),
       button('¶ <span class="label-long">Modo lectura</span>', 'chip', h.reader, 'Modo lectura'),
       button('⚙', 'chip icon', h.settings, 'Ajustes'),
     );
@@ -120,11 +126,18 @@ export class Toolbar implements CardView {
     const row = el('div', 'row');
     this.continueBtn = button('Continuar donde lo dejaste', 'chip', h.continueAt);
     this.continueBtn.hidden = true;
-    row.append(button('Abrir', 'chip primary', h.openBook), this.continueBtn);
+    this.startCarBtn = button('🚗 Explorar el coche', 'chip blue', h.explore);
+    row.append(button('Abrir', 'chip primary', h.openBook), this.continueBtn, this.startCarBtn);
     box.appendChild(row);
     this.start.appendChild(box);
 
     root.append(top, bottom, this.btn3d, this.panel, this.card, this.gloss, this.hint, this.live, this.start);
+  }
+
+  setCarAvailable(on: boolean, fromScene: Record<string, string>): void {
+    this.carBtn.hidden = !on;
+    this.startCarBtn.hidden = !on;
+    this.fromScene = fromScene;
   }
 
   showStart(lastPage: number | null): void {
@@ -159,6 +172,7 @@ export class Toolbar implements CardView {
     mode: string,
     switchLabel: string,
     extra?: ExtraSwitch,
+    sceneId?: string,
   ): void {
     this.panel.innerHTML = '';
     const p = el('p', 'instr');
@@ -195,6 +209,7 @@ export class Toolbar implements CardView {
       cutBtn,
       button('▶ Reproducir', 'chip', this.h.play, 'Recorrido guiado por las piezas'),
       this.viewToggle,
+      ...(sceneId && this.fromScene[sceneId] ? [button('🚗 Ver en el coche', 'chip blue', this.h.toCar, 'Ver esta pieza en el coche')] : []),
       button('▼ Plegar', 'chip primary', this.h.fold, 'Plegar el modelo al papel'),
     );
     this.panel.append(p, row1, row2);

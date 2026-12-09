@@ -13,6 +13,11 @@ export const Router = {
       location.hash = `p=${n}`;
     }
   },
+  /** `#explorar` → '' ; `#explorar/<pieza>` → id ; otra cosa → null. */
+  readExplore(): string | null {
+    const m = location.hash.match(/^#explorar(?:\/([\w-]+))?/);
+    return m ? (m[1] ?? '') : null;
+  },
   onChange(cb: (n: number) => void): void {
     addEventListener('hashchange', () => {
       const n = Router.read();

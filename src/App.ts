@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { CANVAS_H, isNarrow, prefersReducedMotion, QUALITY, type Settings } from './config';
-import type { Book, GlossaryEntry, SceneDef } from './types';
+import type { Book, CarData, GlossaryEntry, SceneDef } from './types';
+import { Explorer } from './explorer/Explorer';
 import { BookRenderer } from './book/BookRenderer';
 import { PageComposer, partNumber } from './book/PageComposer';
 import { TextureCache } from './book/TextureCache';
@@ -23,6 +24,7 @@ export interface AppData {
   scenes: SceneDef[];
   glossary: GlossaryEntry[];
   figures: Map<string, HTMLImageElement>;
+  car: CarData | null;
 }
 
 export class App {
@@ -81,6 +83,11 @@ export class App {
       play: () => void this.tour(),
       fullscreen: () => this.toggleFullscreen(),
       openBook: () => void this.openBook(),
+      explore: () => void this.explorer?.enter(),
+      toCar: () => {
+        const id = this.popup.scene ? this.data.car?.fromScene[this.popup.scene.def.id] : undefined;
+        void this.explorer?.enter(id);
+      },
       continueAt: () => void this.openBook(Storage.lastPage() ?? 1),
     });
     this.callouts = new Callouts(root);
@@ -96,7 +103,7 @@ export class App {
     this.interaction.onSee1908 = (section) => void this.goSection(section);
     this.popup.onOpened = (s) => {
       this.interaction.attach(s);
-      this.ui.showScenePanel(s.def.instruction, s.def.modes, s.mode, 'Modo', s.extraSwitch);
+      this.ui.showScenePanel(s.def.instruction, s.def.modes, s.mode, 'Modo', s.extraSwitch, s.def.id);
       this.ui.announce(`Escena ${s.def.id}: ${s.def.title}. ${s.def.description}`);
       this.ui.setLegibilityHint(false);
     };
@@ -121,6 +128,43 @@ export class App {
       onClose: () => this.canvas.focus(),
     });
 
+    // Explorador del coche (propuesta fuera del documento original)
+    if (data.car) {
+      this.explorer = new Explorer({
+        br: this.br,
+        controls: this.controls,
+        root,
+        car: data.car,
+        book: data.book,
+        dpr: () => this.dpr(),
+        edges: () => QUALITY[this.settings.quality].edges,
+        narrow: () => isNarrow(),
+        beforeEnter: async () => {
+          this.stopTour();
+          if (this.popup.isOpen) await this.run(() => this.popup.close());
+          this.ui.hideStart();
+          this.ui.hideGloss();
+        },
+        afterExit: (section) => {
+          if (section) void this.goSection(section);
+          else if (this.br.opened) Router.write(this.cursor);
+          else {
+            history.replaceState(null, '', location.pathname + location.search);
+            this.ui.showStart(Storage.lastPage());
+          }
+          this.canvas.focus();
+        },
+        setHash: (h) => {
+          try {
+            history.replaceState(null, '', location.pathname + location.search + h);
+          } catch {
+            /* sin historial */
+          }
+        },
+      });
+      this.ui.setCarAvailable(true, data.car.fromScene);
+    }
+
     this.bindEvents();
     this.resize();
     this.br.showSpread(0);
@@ -131,6 +175,11 @@ export class App {
 
   // ---------- arranque ----------
   start(): void {
+    const ex = Router.readExplore();
+    if (ex !== null && this.explorer) {
+      void this.explorer.enter(ex || null);
+      return;
+    }
     const deep = Router.read();
     if (deep !== null) {
       // RF-11 — el enlace profundo abre el libro directo en esa página.
@@ -277,6 +326,7 @@ export class App {
 
   // ---------- RF-33: recorrido guiado ----------
   private touring = false;
+  private explorer: Explorer | null = null;
   private async tour(): Promise<void> {
     const s = this.popup.scene;
     if (!s || this.touring || this.popup.busy) return;
@@ -336,7 +386,7 @@ export class App {
       this.stopTour();
       const ndc = this.toNdc(e);
       this.down = { x: e.clientX, y: e.clientY, t: performance.now(), mode: 'none', touch: e.pointerType !== 'mouse' };
-      if (!this.br.opened) return;
+      if (this.explorer?.active || !this.br.opened) return;
       if (this.popup.isOpen) {
         if (this.interaction.pointerDown(ndc, e.clientX, e.clientY)) this.down.mode = 'part';
         return;
@@ -355,6 +405,10 @@ export class App {
     });
     c.addEventListener('pointermove', (e) => {
       const ndc = this.toNdc(e);
+      if (this.explorer?.active) {
+        if (e.pointerType === 'mouse') this.explorer.pointerMove(ndc);
+        return;
+      }
       if (this.down?.mode === 'corner') {
         const p = this.br.pointerOnBook(ndc);
         if (p) this.br.dragTo(p.x);
@@ -372,6 +426,10 @@ export class App {
       this.down = null;
       if (!d) return;
       const ndc = this.toNdc(e);
+      if (this.explorer?.active) {
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8 && performance.now() - d.t < 500) this.explorer.tap(ndc);
+        return;
+      }
       if (d.mode === 'corner') {
         void this.br.endDrag().then((committed) => {
           this.busy = false;
@@ -404,6 +462,10 @@ export class App {
     // RNF-06 — teclado
     addEventListener('keydown', (e) => {
       if (this.reader.isOpen || document.querySelector('dialog[open]')) return;
+      if (this.explorer?.active) {
+        if (this.explorer.key(e)) e.preventDefault();
+        return;
+      }
       this.stopTour();
       const t = e.target as HTMLElement;
       if (t.tagName === 'INPUT' || t.tagName === 'SELECT') return;
@@ -424,7 +486,12 @@ export class App {
       }
     });
     Router.onChange((n) => {
+      if (this.explorer?.active) return;
       if (n !== this.cursor) void this.goPage(n);
+    });
+    addEventListener('hashchange', () => {
+      const ex = Router.readExplore();
+      if (ex !== null && this.explorer && !this.explorer.active) void this.explorer.enter(ex || null);
     });
   }
 
@@ -524,8 +591,19 @@ export class App {
     const s = this.popup.scene;
     if (this.controls.enabled) this.controls.update();
     if (s) s.update(dt * this.settings.speed, prefersReducedMotion());
+    if (this.explorer?.active) this.explorer.update(dt * this.settings.speed, prefersReducedMotion());
     this.br.render();
     if (s) this.callouts.update(this.br.camera, innerWidth, innerHeight);
+  }
+
+  /** Diagnóstico: avanza animaciones y dibuja un cuadro aunque la pestaña esté oculta (sin requestAnimationFrame). */
+  pump(frames = 1): void {
+    gsap.ticker.lagSmoothing(0); // sin esto GSAP limita cada salto a 33 ms
+    for (let i = 0; i < frames; i++) {
+      gsap.ticker.tick();
+      this.frame();
+    }
+    gsap.ticker.lagSmoothing(500, 33);
   }
 
   // ---------- diagnóstico (verificación de criterios) ----------

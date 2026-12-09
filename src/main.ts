@@ -7,7 +7,7 @@ import '@fontsource/caveat/latin-400.css';
 import '@fontsource/caveat/latin-700.css';
 import './styles.css';
 import { isNarrow, type Settings } from './config';
-import type { Book, GlossaryEntry, ScenesFile } from './types';
+import type { Book, CarData, GlossaryEntry, ScenesFile } from './types';
 import { Loader } from './ui/Loader';
 import { Storage } from './router/Storage';
 import { hasWebGL, startNoWebGL } from './fallback/NoWebGL';
@@ -47,10 +47,11 @@ async function boot(): Promise<void> {
   ).catch(() => undefined);
 
   Loader.step(0.3, 'Leyendo el libro');
-  const [book, scenesFile, glossary] = await Promise.all([
+  const [book, scenesFile, glossary, car] = await Promise.all([
     json<Book>('book.json'),
     json<ScenesFile>('scenes.json'),
     json<GlossaryEntry[]>('glossary.json').catch(() => [] as GlossaryEntry[]),
+    json<CarData>('car.json').catch(() => null),
   ]);
   const scenes = scenesFile.scenes;
 
@@ -72,7 +73,7 @@ async function boot(): Promise<void> {
 
   Loader.step(0.75, 'Preparando el escenario 3D');
   const { App } = await import('./App');
-  const a = new App(app, { book, scenes, glossary, figures }, settings);
+  const a = new App(app, { book, scenes, glossary, figures, car }, settings);
   Loader.step(1, 'Listo');
   Loader.done();
   a.start();
