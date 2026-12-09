@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" font-family="Caveat, cursive"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d6a64" stroke-width="1.2"/></pattern></defs>
+<path d="M40 380 h520 v14 h-520 z" fill="url(#h)"/>
+<path d="M60 270 h90 v100 h-90 z" fill="#fbfaf6"/><path d="M80 270 v-12 M130 270 v-12"/>
+<path d="M190 250 h60 v120 h-60 z" fill="#fbfaf6"/><path d="M190 270 h60 M190 290 h60 M190 310 h60 M190 330 h60"/>
+<path d="M200 230 h40 l-10 20" />
+<circle cx="320" cy="300" r="40" fill="#fbfaf6"/><path d="M320 300 l28 -20"/>
+<path d="M380 340 h170 v30 h-170 z" fill="url(#h)"/>
+<path d="M400 340 v-60 M440 340 v-60 M480 340 v-60 M520 340 v-60"/>
+<path d="M130 258 C 160 220, 190 220, 210 230 M250 300 h30 M340 270 C 380 220, 400 230, 400 280 M350 280 C 420 230, 440 240, 440 280 M355 300 C 460 240, 480 250, 480 280 M355 320 C 500 260, 520 260, 520 280"/>
+<g fill="#2b5aa8" stroke="none"><circle cx="170" cy="230" r="4"/><circle cx="265" cy="300" r="4"/><circle cx="380" cy="236" r="4"/></g>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="90" y="250">1</text></g><line x1="100" y1="244" x2="100" y2="270" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="150" y="210">2</text></g><line x1="166" y1="214" x2="200" y2="250" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="240" y="210">3</text></g><line x1="238" y1="216" x2="226" y2="232" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="300" y="240">4</text></g><line x1="304" y1="246" x2="314" y2="260" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="540" y="260">5</text></g><line x1="538" y1="266" x2="522" y2="280" stroke-width="1"/>
+</svg>

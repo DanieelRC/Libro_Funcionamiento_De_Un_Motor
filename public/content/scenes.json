@@ -1,0 +1,2372 @@
+{
+  "scenes": [
+    {
+      "id": "M-01",
+      "section": "ciclo-de-cuatro-tiempos",
+      "title": "El ciclo de cuatro tiempos",
+      "priority": "MVP",
+      "figure": {
+        "number": 1,
+        "svg": "figures/m-01.svg",
+        "caption": "Corte de un cilindro: el pistón, la biela y el cigüeñal hacen el ciclo de cuatro tiempos"
+      },
+      "instruction": "Elige un tiempo del ciclo o toca la bujía (7) para ver la chispa",
+      "timeScale": "Movimiento mostrado unas 70 veces más lento que a 2000 rpm",
+      "description": "Corte de un cilindro de motor de gasolina. Arriba, la bujía y dos válvulas; abajo, el pistón unido por la biela al cigüeñal. Puntos azules muestran la mezcla que entra por la izquierda y los gases quemados que salen por la derecha.",
+      "modes": [
+        {
+          "id": "cycle",
+          "label": "Ciclo continuo",
+          "default": true
+        },
+        {
+          "id": "intake",
+          "label": "Admisión"
+        },
+        {
+          "id": "compression",
+          "label": "Compresión"
+        },
+        {
+          "id": "power",
+          "label": "Explosión"
+        },
+        {
+          "id": "exhaust",
+          "label": "Escape"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "cylinder",
+          "name": "Cilindro",
+          "explode": [
+            0,
+            0,
+            -0.2
+          ],
+          "card": "Tubo de hierro fundido, pulido por dentro, donde se desliza el pistón. Lo rodea una camisa de agua que se lleva el calor.",
+          "tech": "Diámetro típico en 1908: 100 a 130 mm"
+        },
+        {
+          "n": 2,
+          "id": "piston",
+          "name": "Pistón",
+          "explode": [
+            0,
+            0.04,
+            0.2
+          ],
+          "card": "Vaso hueco que sube y baja dentro del cilindro. Recibe el empuje de la explosión y lo pasa a la biela.",
+          "tech": "Carrera de 4 a 5 pulgadas en los motores de turismo",
+          "today": "Hoy se hace de aleación de aluminio, mucho más ligera."
+        },
+        {
+          "n": 3,
+          "id": "rod",
+          "name": "Biela",
+          "explode": [
+            0.2,
+            -0.02,
+            0.12
+          ],
+          "card": "Barra que une el perno del pistón con el codo del cigüeñal. Convierte el vaivén en empuje sobre el codo.",
+          "tech": "Longitud ≈ 2 veces la carrera"
+        },
+        {
+          "n": 4,
+          "id": "crank",
+          "name": "Cigüeñal",
+          "explode": [
+            0,
+            -0.12,
+            0.14
+          ],
+          "card": "Eje con un codo que la biela hace girar. Da dos vueltas por cada ciclo completo de cuatro tiempos.",
+          "tech": "Acero forjado, apoyado en cojinetes"
+        },
+        {
+          "n": 5,
+          "id": "intake-valve",
+          "name": "Válvula de admisión",
+          "explode": [
+            -0.14,
+            0.18,
+            0
+          ],
+          "card": "Se abre mientras el pistón baja en la admisión y deja pasar la mezcla fresca del carburador.",
+          "tech": "Abre una vez cada dos vueltas"
+        },
+        {
+          "n": 6,
+          "id": "exhaust-valve",
+          "name": "Válvula de escape",
+          "explode": [
+            0.14,
+            0.18,
+            0
+          ],
+          "card": "Se abre en el cuarto tiempo para que el pistón expulse los gases quemados.",
+          "tech": "Trabaja más caliente que la de admisión"
+        },
+        {
+          "n": 7,
+          "id": "plug",
+          "name": "Bujía",
+          "explode": [
+            0,
+            0.26,
+            0
+          ],
+          "card": "Hace saltar la chispa entre dos electrodos poco antes de que el pistón llegue arriba. La chispa enciende la mezcla comprimida.",
+          "tech": "Chispa de varios miles de voltios",
+          "today": "La computadora del motor decide el instante exacto de la chispa.",
+          "removable": true
+        }
+      ],
+      "flows": [
+        {
+          "id": "intake-mix",
+          "curve": [
+            [
+              -0.34,
+              0.69,
+              0
+            ],
+            [
+              -0.16,
+              0.69,
+              0
+            ],
+            [
+              -0.07,
+              0.64,
+              0
+            ],
+            [
+              -0.04,
+              0.56,
+              0
+            ],
+            [
+              -0.02,
+              0.48,
+              0
+            ]
+          ],
+          "modes": [
+            "cycle",
+            "intake"
+          ],
+          "color": "ink-blue",
+          "count": 26,
+          "speed": 0.7
+        },
+        {
+          "id": "exhaust-gas",
+          "curve": [
+            [
+              0.02,
+              0.48,
+              0
+            ],
+            [
+              0.04,
+              0.56,
+              0
+            ],
+            [
+              0.07,
+              0.64,
+              0
+            ],
+            [
+              0.16,
+              0.69,
+              0
+            ],
+            [
+              0.34,
+              0.69,
+              0
+            ]
+          ],
+          "modes": [
+            "cycle",
+            "exhaust"
+          ],
+          "color": "ink-blue",
+          "count": 26,
+          "speed": 0.7
+        }
+      ]
+    },
+    {
+      "id": "M-02",
+      "section": "valvulas-y-arbol-de-levas",
+      "title": "Válvulas y árbol de levas",
+      "priority": "MVP",
+      "figure": {
+        "number": 2,
+        "svg": "figures/m-02.svg",
+        "caption": "Una leva abre la válvula contra su resorte"
+      },
+      "instruction": "Arrastra la leva (1) para girarla y abrir la válvula",
+      "timeScale": "Movimiento mostrado unas 100 veces más lento que a 2000 rpm",
+      "description": "Válvula lateral de 1908. Abajo gira la leva; empuja el vástago hacia arriba contra el resorte y separa la cabeza cónica de su asiento. Puntos azules muestran el gas que pasa solo mientras la válvula está abierta.",
+      "modes": [
+        {
+          "id": "opening",
+          "label": "Empieza a abrir"
+        },
+        {
+          "id": "open",
+          "label": "Abierta",
+          "default": true
+        },
+        {
+          "id": "closed",
+          "label": "Recién cerrada"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "cam",
+          "name": "Leva",
+          "explode": [
+            0,
+            -0.14,
+            0.06
+          ],
+          "card": "Disco con una joroba montado en el árbol de levas. Cuando la joroba pasa bajo el vástago, lo levanta.",
+          "tech": "Gira a la mitad de vueltas que el cigüeñal"
+        },
+        {
+          "n": 2,
+          "id": "stem",
+          "name": "Vástago",
+          "explode": [
+            0.16,
+            0,
+            0.08
+          ],
+          "card": "Varilla que transmite el empuje de la leva a la cabeza de la válvula. Corre dentro de una guía.",
+          "tech": "Acero, con guía de hierro fundido"
+        },
+        {
+          "n": 3,
+          "id": "spring",
+          "name": "Resorte",
+          "explode": [
+            -0.17,
+            0,
+            0.06
+          ],
+          "card": "Mantiene la válvula cerrada y la devuelve a su asiento en cuanto la joroba de la leva pasa.",
+          "tech": "Debe vencer la inercia de la válvula a alta velocidad",
+          "removable": true,
+          "equivalent": null
+        },
+        {
+          "n": 4,
+          "id": "head",
+          "name": "Cabeza cónica",
+          "explode": [
+            0,
+            0.16,
+            0
+          ],
+          "card": "Disco con el borde cónico que cierra el paso del gas. Su forma la centra sola sobre el asiento.",
+          "tech": "Borde a 45 grados"
+        },
+        {
+          "n": 5,
+          "id": "seat",
+          "name": "Asiento",
+          "explode": [
+            0,
+            0.05,
+            -0.18
+          ],
+          "card": "Anillo labrado en el bloque sobre el que asienta la cabeza. Si no ajusta bien, el cilindro pierde compresión.",
+          "tech": "Se rectifica con esmeril",
+          "today": "Hoy se usan asientos postizos de acero endurecido."
+        }
+      ],
+      "flows": [
+        {
+          "id": "intake-gas",
+          "curve": [
+            [
+              -0.36,
+              0.47,
+              0
+            ],
+            [
+              -0.16,
+              0.47,
+              0
+            ],
+            [
+              -0.05,
+              0.5,
+              0
+            ],
+            [
+              0,
+              0.6,
+              0
+            ],
+            [
+              0.04,
+              0.72,
+              0
+            ],
+            [
+              0.1,
+              0.82,
+              0
+            ]
+          ],
+          "modes": [
+            "opening",
+            "open",
+            "closed"
+          ],
+          "color": "ink-blue",
+          "count": 30,
+          "speed": 0.6
+        }
+      ]
+    },
+    {
+      "id": "M-03",
+      "section": "piston",
+      "title": "El pistón",
+      "priority": "F2",
+      "figure": {
+        "number": 3,
+        "svg": "figures/m-03.svg",
+        "caption": "Pistón hueco con tres anillos cortados, su perno y el tornillo que lo fija"
+      },
+      "instruction": "Cambia a Caliente y mira cómo el corte de los anillos (2) se cierra",
+      "timeScale": "Dilatación exagerada unas 20 veces para que se note",
+      "description": "Pistón de hierro fundido en corte: cuerpo hueco abierto por abajo, tres anillos con su corte, el perno que lo atraviesa y el tornillo que fija el perno. En caliente, los anillos se dilatan y su corte se cierra.",
+      "modes": [
+        {
+          "id": "cold",
+          "label": "Frío",
+          "default": true
+        },
+        {
+          "id": "hot",
+          "label": "Caliente"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "body",
+          "name": "Cuerpo hueco",
+          "explode": [
+            0,
+            0,
+            0
+          ],
+          "card": "Vaso de hierro fundido, abierto por abajo para que entre la biela. Es un poco más angosto que el cilindro para dejar lugar a la dilatación.",
+          "tech": "Holgura de unas décimas de milímetro"
+        },
+        {
+          "n": 2,
+          "id": "rings",
+          "name": "Anillos con su corte",
+          "explode": [
+            0,
+            0.16,
+            0
+          ],
+          "card": "Aros elásticos que sellan el pistón contra la pared. El corte les permite abrirse al montarlos y crecer con el calor sin trabarse.",
+          "tech": "Tres o cuatro anillos de hierro",
+          "today": "Hoy se usan dos anillos de compresión y uno rascador de aceite."
+        },
+        {
+          "n": 3,
+          "id": "pin",
+          "name": "Perno",
+          "explode": [
+            0.26,
+            0,
+            0
+          ],
+          "card": "Eje que atraviesa el pistón y la cabeza pequeña de la biela; sobre él oscila la biela.",
+          "tech": "Acero endurecido, hueco",
+          "removable": true
+        },
+        {
+          "n": 4,
+          "id": "setscrew",
+          "name": "Tornillo de fijación",
+          "explode": [
+            0,
+            0.08,
+            0.16
+          ],
+          "card": "Impide que el perno se deslice hacia los lados y raye la pared del cilindro.",
+          "tech": "Un tornillo por perno",
+          "removable": true
+        }
+      ],
+      "flows": []
+    },
+    {
+      "id": "M-04",
+      "section": "ciguenal-y-volante",
+      "title": "Cigüeñal, volante y biela",
+      "priority": "MVP",
+      "figure": {
+        "number": 4,
+        "svg": "figures/m-04.svg",
+        "caption": "El cigüeñal con su volante; la biela abraza el muñón con un cojinete partido"
+      },
+      "instruction": "Cambia a cuatro cilindros y toca la biela (5) para ver su tapa partida",
+      "timeScale": "Giro mostrado unas 70 veces más lento que a 2000 rpm",
+      "description": "Cigüeñal apoyado en cojinetes, con su volante al extremo. La biela abraza el muñón del codo. Con cuatro cilindros hay cuatro codos repartidos para que el giro sea parejo. Puntos azules recorren el borde del volante para marcar el giro.",
+      "modes": [
+        {
+          "id": "one",
+          "label": "Un cilindro",
+          "default": true
+        },
+        {
+          "id": "four",
+          "label": "Cuatro cilindros"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "throw",
+          "name": "Codo",
+          "explode": [
+            0,
+            -0.06,
+            0.14
+          ],
+          "card": "Parte doblada del cigüeñal que aleja el muñón del eje. Su radio es la mitad de la carrera del pistón.",
+          "tech": "Uno por cilindro"
+        },
+        {
+          "n": 2,
+          "id": "pin",
+          "name": "Muñón",
+          "explode": [
+            0,
+            0.04,
+            0.2
+          ],
+          "card": "Tramo pulido del codo donde gira la cabeza de la biela.",
+          "tech": "Lubricado por barboteo en 1908"
+        },
+        {
+          "n": 3,
+          "id": "bearing",
+          "name": "Cojinete",
+          "explode": [
+            0,
+            -0.14,
+            0
+          ],
+          "card": "Soportes donde gira el eje principal. Se forran con metal antifricción para que el acero no roce con el hierro.",
+          "tech": "Metal babbitt, de estaño y antimonio",
+          "today": "Hoy son casquillos delgados intercambiables."
+        },
+        {
+          "n": 4,
+          "id": "flywheel",
+          "name": "Volante",
+          "explode": [
+            0.18,
+            0,
+            0
+          ],
+          "card": "Rueda pesada que guarda la energía de la explosión y la devuelve en los otros tres tiempos para que el giro sea parejo.",
+          "tech": "De 30 a 50 kg en un motor de 1908",
+          "today": "Hoy es mucho más ligero; los motores de varios cilindros necesitan menos inercia."
+        },
+        {
+          "n": 5,
+          "id": "rod",
+          "name": "Biela partida",
+          "explode": [
+            0,
+            0.16,
+            0.1
+          ],
+          "card": "La cabeza de la biela se parte en dos: una tapa con dos tornillos permite montarla sobre el muñón y ajustar su holgura.",
+          "tech": "Tapa sujeta con dos pernos"
+        }
+      ],
+      "flows": [
+        {
+          "id": "spin",
+          "curve": [
+            [
+              0,
+              0.17,
+              0
+            ],
+            [
+              0,
+              0,
+              0.17
+            ],
+            [
+              0,
+              -0.17,
+              0
+            ],
+            [
+              0,
+              0,
+              -0.17
+            ]
+          ],
+          "modes": [
+            "one",
+            "four"
+          ],
+          "color": "ink-blue",
+          "count": 18,
+          "speed": 0.5,
+          "closed": true
+        }
+      ]
+    },
+    {
+      "id": "M-05",
+      "section": "carburador",
+      "title": "El carburador",
+      "priority": "F2",
+      "figure": {
+        "number": 5,
+        "svg": "figures/m-05.svg",
+        "caption": "El flotador mantiene el nivel; el aire que pasa arrastra gasolina del chorro"
+      },
+      "instruction": "Abre el acelerador y mira cómo la mariposa (6) deja pasar más mezcla",
+      "timeScale": "Flujo mostrado unas 200 veces más lento que en la realidad",
+      "description": "Carburador de 1908 en corte: a la izquierda la cámara con su flotador y su válvula de aguja; al centro el chorro que sube al paso del aire; a la derecha la mariposa del acelerador. Puntos azules muestran el aire y la gasolina mezclándose.",
+      "modes": [
+        {
+          "id": "closed",
+          "label": "Acelerador cerrado"
+        },
+        {
+          "id": "open",
+          "label": "Acelerador abierto",
+          "default": true
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "chamber",
+          "name": "Cámara del flotador",
+          "explode": [
+            -0.12,
+            0,
+            -0.08
+          ],
+          "card": "Pequeño depósito que guarda gasolina siempre al mismo nivel, justo por debajo de la boca del chorro.",
+          "tech": "Nivel 2 a 3 mm bajo la boca del chorro"
+        },
+        {
+          "n": 2,
+          "id": "float",
+          "name": "Flotador",
+          "explode": [
+            -0.12,
+            0.14,
+            0.06
+          ],
+          "card": "Boya de corcho o de latón hueco. Sube con la gasolina y, al llegar al nivel, empuja la aguja y cierra la entrada.",
+          "tech": "Corcho barnizado o latón",
+          "removable": true
+        },
+        {
+          "n": 3,
+          "id": "needle",
+          "name": "Válvula de aguja",
+          "explode": [
+            -0.1,
+            0.22,
+            0
+          ],
+          "card": "Aguja cónica que abre o cierra el paso de la gasolina que llega del tanque.",
+          "tech": "Asiento cónico de latón"
+        },
+        {
+          "n": 4,
+          "id": "jet",
+          "name": "Chorro",
+          "explode": [
+            0,
+            -0.06,
+            0.12
+          ],
+          "card": "Tubito calibrado por donde sale la gasolina al paso del aire. Su diámetro decide cuánta gasolina se mezcla.",
+          "tech": "Orificio de menos de 1 mm"
+        },
+        {
+          "n": 5,
+          "id": "air",
+          "name": "Entrada de aire",
+          "explode": [
+            0.05,
+            0.12,
+            -0.12
+          ],
+          "card": "Conducto por donde entra el aire. Se estrecha junto al chorro para que el aire acelere y arrastre la gasolina.",
+          "tech": "El estrechamiento se llama venturi"
+        },
+        {
+          "n": 6,
+          "id": "throttle",
+          "name": "Mariposa",
+          "explode": [
+            0.14,
+            0.1,
+            0.1
+          ],
+          "card": "Disco que gira dentro del conducto. Es el acelerador: decide cuánta mezcla llega al motor.",
+          "tech": "Gira un cuarto de vuelta",
+          "today": "Hoy la mariposa la mueve un motor eléctrico que obedece al pedal."
+        }
+      ],
+      "flows": [
+        {
+          "id": "air",
+          "curve": [
+            [
+              -0.06,
+              0.3,
+              0
+            ],
+            [
+              0.1,
+              0.3,
+              0
+            ],
+            [
+              0.25,
+              0.3,
+              0
+            ],
+            [
+              0.46,
+              0.3,
+              0
+            ]
+          ],
+          "modes": [
+            "closed",
+            "open"
+          ],
+          "color": "ink-blue",
+          "count": 30,
+          "speed": 0.6
+        },
+        {
+          "id": "fuel",
+          "curve": [
+            [
+              -0.22,
+              0.08,
+              0
+            ],
+            [
+              -0.05,
+              0.08,
+              0
+            ],
+            [
+              0.12,
+              0.08,
+              0
+            ],
+            [
+              0.12,
+              0.2,
+              0
+            ],
+            [
+              0.13,
+              0.3,
+              0
+            ],
+            [
+              0.3,
+              0.31,
+              0
+            ],
+            [
+              0.46,
+              0.3,
+              0
+            ]
+          ],
+          "modes": [
+            "closed",
+            "open"
+          ],
+          "color": "ink-blue",
+          "count": 16,
+          "speed": 0.45
+        },
+        {
+          "id": "feed",
+          "curve": [
+            [
+              -0.22,
+              0.48,
+              0
+            ],
+            [
+              -0.22,
+              0.4,
+              0
+            ],
+            [
+              -0.22,
+              0.3,
+              0
+            ]
+          ],
+          "modes": [
+            "closed",
+            "open"
+          ],
+          "color": "ink-blue",
+          "count": 6,
+          "speed": 0.4
+        }
+      ]
+    },
+    {
+      "id": "M-06",
+      "section": "encendido",
+      "title": "El encendido",
+      "priority": "F2",
+      "figure": {
+        "number": 6,
+        "svg": "figures/m-06.svg",
+        "caption": "Batería, bobina con vibrador y distribuidor reparten la chispa a cada bujía"
+      },
+      "instruction": "Cambia entre 1908 y Hoy y sigue los pulsos hasta cada bujía (5)",
+      "timeScale": "Pulsos mostrados unas 150 veces más lentos que a 2000 rpm",
+      "description": "Sistema de encendido. En 1908, la batería alimenta una bobina con vibrador; el distribuidor reparte los pulsos a las cuatro bujías en orden. Hoy, cada bujía tiene su propia bobina.",
+      "modes": [
+        {
+          "id": "1908",
+          "label": "1908",
+          "default": true
+        },
+        {
+          "id": "today",
+          "label": "Hoy (bobina por bujía)"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "battery",
+          "name": "Batería",
+          "explode": [
+            -0.12,
+            0,
+            0.06
+          ],
+          "card": "Guarda la electricidad que alimenta el encendido. En 1908 eran de plomo y ácido o pilas secas.",
+          "tech": "6 voltios en 1908; hoy 12 voltios"
+        },
+        {
+          "n": 2,
+          "id": "coil",
+          "name": "Bobina",
+          "explode": [
+            0,
+            0.12,
+            0.08
+          ],
+          "card": "Dos devanados sobre un núcleo de hierro: al cortar la corriente del primario, en el secundario aparecen miles de voltios.",
+          "tech": "Miles de vueltas de alambre fino en el secundario",
+          "today": "Hoy hay una bobina pequeña sobre cada bujía."
+        },
+        {
+          "n": 3,
+          "id": "vibrator",
+          "name": "Vibrador",
+          "explode": [
+            0,
+            0.18,
+            -0.06
+          ],
+          "card": "Lámina que abre y cierra el circuito muchas veces por segundo, como un timbre, para que la bobina dé chispa tras chispa.",
+          "tech": "Zumba al trabajar",
+          "modes": [
+            "1908"
+          ]
+        },
+        {
+          "n": 4,
+          "id": "distributor",
+          "name": "Distribuidor",
+          "explode": [
+            0.06,
+            0.14,
+            0.1
+          ],
+          "card": "Un brazo giratorio lleva el alto voltaje a cada bujía en el orden de encendido.",
+          "tech": "Orden típico 1-3-4-2",
+          "modes": [
+            "1908"
+          ]
+        },
+        {
+          "n": 5,
+          "id": "plugs",
+          "name": "Bujías",
+          "explode": [
+            0.12,
+            0.12,
+            0
+          ],
+          "card": "Dentro del cilindro, la chispa salta entre sus electrodos y enciende la mezcla comprimida.",
+          "tech": "Una por cilindro",
+          "removable": true
+        }
+      ],
+      "flows": []
+    },
+    {
+      "id": "M-07",
+      "section": "refrigeracion",
+      "title": "La refrigeración",
+      "priority": "F2",
+      "figure": {
+        "number": 7,
+        "svg": "figures/m-07.svg",
+        "caption": "El agua caliente sube de la camisa al radiador y vuelve fría por la bomba"
+      },
+      "instruction": "Pasa a Motor caliente: el agua circula más rápido y el ventilador (4) gira",
+      "timeScale": "Circulación mostrada unas 10 veces más lenta",
+      "description": "Circuito de refrigeración: la camisa de agua rodea el cilindro; el agua caliente, en azul oscuro, sube al radiador; enfriada, en azul claro, vuelve empujada por la bomba de engranes. El ventilador ayuda a enfriar el radiador.",
+      "modes": [
+        {
+          "id": "cold",
+          "label": "Motor frío"
+        },
+        {
+          "id": "hot",
+          "label": "Motor caliente",
+          "default": true
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "jacket",
+          "name": "Camisa de agua",
+          "explode": [
+            0.12,
+            0,
+            0.06
+          ],
+          "card": "Hueco alrededor del cilindro por el que circula el agua que se lleva el calor.",
+          "tech": "Fundida con el cilindro"
+        },
+        {
+          "n": 2,
+          "id": "radiator",
+          "name": "Radiador",
+          "explode": [
+            -0.12,
+            0,
+            0
+          ],
+          "card": "Panal de tubos delgados con mucha superficie; el aire que pasa entre ellos enfría el agua.",
+          "tech": "Tubos de latón o cobre"
+        },
+        {
+          "n": 3,
+          "id": "pump",
+          "name": "Bomba de engranes",
+          "explode": [
+            0,
+            -0.06,
+            0.14
+          ],
+          "card": "Dos engranes que giran juntos empujan el agua del radiador a la camisa.",
+          "tech": "Movida por el motor",
+          "removable": true
+        },
+        {
+          "n": 4,
+          "id": "fan",
+          "name": "Ventilador",
+          "explode": [
+            -0.1,
+            0.12,
+            -0.1
+          ],
+          "card": "Aspas movidas por una banda que hacen pasar aire por el radiador cuando el coche va despacio.",
+          "tech": "Movido por banda",
+          "today": "Hoy suele ser eléctrico y solo gira cuando hace falta."
+        }
+      ],
+      "flows": [
+        {
+          "id": "hot",
+          "curve": [
+            [
+              0.22,
+              0.5,
+              0
+            ],
+            [
+              0.1,
+              0.56,
+              0
+            ],
+            [
+              -0.1,
+              0.56,
+              0
+            ],
+            [
+              -0.3,
+              0.5,
+              0
+            ]
+          ],
+          "modes": [
+            "cold",
+            "hot"
+          ],
+          "color": "water-hot",
+          "count": 20,
+          "speed": 0.35
+        },
+        {
+          "id": "cold",
+          "curve": [
+            [
+              -0.3,
+              0.12,
+              0
+            ],
+            [
+              -0.15,
+              0.1,
+              0
+            ],
+            [
+              -0.04,
+              0.12,
+              0
+            ],
+            [
+              0.1,
+              0.16,
+              0
+            ],
+            [
+              0.2,
+              0.22,
+              0
+            ]
+          ],
+          "modes": [
+            "cold",
+            "hot"
+          ],
+          "color": "water-cold",
+          "count": 20,
+          "speed": 0.35
+        },
+        {
+          "id": "jacket",
+          "curve": [
+            [
+              0.2,
+              0.22,
+              0.12
+            ],
+            [
+              0.12,
+              0.34,
+              0.12
+            ],
+            [
+              0.2,
+              0.46,
+              0.12
+            ],
+            [
+              0.22,
+              0.5,
+              0
+            ]
+          ],
+          "modes": [
+            "cold",
+            "hot"
+          ],
+          "color": "water-hot",
+          "count": 12,
+          "speed": 0.35
+        }
+      ]
+    },
+    {
+      "id": "M-08",
+      "section": "motor-de-dos-tiempos",
+      "title": "El motor de dos tiempos",
+      "priority": "F2",
+      "figure": {
+        "number": 8,
+        "svg": "figures/m-08.svg",
+        "caption": "El pistón abre y cierra las lumbreras: no hay válvulas"
+      },
+      "instruction": "Pasa a Paso a paso y mira el deflector (4) desviar la mezcla hacia arriba",
+      "timeScale": "Movimiento mostrado unas 50 veces más lento que a 1500 rpm",
+      "description": "Motor de dos tiempos en corte. El pistón destapa la lumbrera de escape y luego el conducto de paso; la mezcla sube del cárter, el deflector la desvía hacia arriba y una malla impide que la llama regrese. Abajo entra mezcla fresca al cárter por la lumbrera de admisión.",
+      "modes": [
+        {
+          "id": "step",
+          "label": "Paso a paso"
+        },
+        {
+          "id": "cont",
+          "label": "Continuo",
+          "default": true
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "intake-port",
+          "name": "Lumbrera de admisión",
+          "explode": [
+            0.16,
+            -0.04,
+            0
+          ],
+          "card": "Agujero por el que entra mezcla fresca al cárter cuando el pistón sube y deja vacío detrás.",
+          "tech": "Abajo del cilindro"
+        },
+        {
+          "n": 2,
+          "id": "transfer",
+          "name": "Conducto de paso",
+          "explode": [
+            -0.16,
+            0,
+            0
+          ],
+          "card": "Canal que lleva la mezcla del cárter al cilindro cuando el pistón baja y destapa su boca.",
+          "tech": "Lado opuesto al escape"
+        },
+        {
+          "n": 3,
+          "id": "exhaust-port",
+          "name": "Lumbrera de escape",
+          "explode": [
+            0.18,
+            0.04,
+            0
+          ],
+          "card": "Se destapa primero, al final de la explosión, para que salgan los gases quemados.",
+          "tech": "Más alta que la boca de paso"
+        },
+        {
+          "n": 4,
+          "id": "deflector",
+          "name": "Deflector",
+          "explode": [
+            0,
+            0.12,
+            0.1
+          ],
+          "card": "Joroba en la cabeza del pistón que desvía la mezcla fresca hacia arriba para que no escape directo por el escape.",
+          "tech": "Fundido con el pistón"
+        },
+        {
+          "n": 5,
+          "id": "screen",
+          "name": "Malla",
+          "explode": [
+            -0.2,
+            0.06,
+            0.08
+          ],
+          "card": "Tela metálica en el conducto de paso: deja pasar la mezcla pero apaga una llama que intentara regresar al cárter.",
+          "tech": "Malla de latón fino",
+          "removable": true
+        }
+      ],
+      "flows": [
+        {
+          "id": "intake",
+          "curve": [
+            [
+              0.42,
+              0.16,
+              0
+            ],
+            [
+              0.28,
+              0.16,
+              0
+            ],
+            [
+              0.16,
+              0.14,
+              0
+            ],
+            [
+              0.05,
+              0.1,
+              0
+            ]
+          ],
+          "modes": [
+            "step",
+            "cont"
+          ],
+          "color": "ink-blue",
+          "count": 16,
+          "speed": 0.6
+        },
+        {
+          "id": "transfer",
+          "curve": [
+            [
+              -0.06,
+              0.1,
+              0
+            ],
+            [
+              -0.17,
+              0.16,
+              0
+            ],
+            [
+              -0.17,
+              0.32,
+              0
+            ],
+            [
+              -0.11,
+              0.38,
+              0
+            ],
+            [
+              -0.03,
+              0.46,
+              0
+            ],
+            [
+              0.0,
+              0.56,
+              0
+            ]
+          ],
+          "modes": [
+            "step",
+            "cont"
+          ],
+          "color": "ink-blue",
+          "count": 20,
+          "speed": 0.7
+        },
+        {
+          "id": "exhaust",
+          "curve": [
+            [
+              0.0,
+              0.5,
+              0
+            ],
+            [
+              0.04,
+              0.44,
+              0
+            ],
+            [
+              0.12,
+              0.42,
+              0
+            ],
+            [
+              0.25,
+              0.42,
+              0
+            ],
+            [
+              0.42,
+              0.42,
+              0
+            ]
+          ],
+          "modes": [
+            "step",
+            "cont"
+          ],
+          "color": "ink-blue",
+          "count": 18,
+          "speed": 0.7
+        }
+      ]
+    },
+    {
+      "id": "C-01",
+      "section": "del-motor-de-1908-al-coche-de-hoy",
+      "title": "Del motor de 1908 al coche de hoy",
+      "priority": "MVP",
+      "figure": {
+        "number": 9,
+        "svg": "figures/c-01.svg",
+        "caption": "Un mismo chasis con cuatro motorizaciones; las piezas equivalentes guardan, dosifican o convierten la energía"
+      },
+      "instruction": "Cambia de motorización y toca el tanque (1) para ver su equivalente",
+      "timeScale": "Flujo simbólico: cada punto es una parte igual de la energía",
+      "description": "Chasis esquemático de un coche con cuatro ruedas. Según la motorización elegida aparecen tanque, bomba, inyección, motor, caja y escape, o puerto de carga, batería, controlador y motor eléctrico. Puntos azules llevan la energía desde el tanque o la batería hasta las ruedas.",
+      "modes": [
+        {
+          "id": "gas",
+          "label": "Gasolina",
+          "default": true
+        },
+        {
+          "id": "hybrid",
+          "label": "Híbrido"
+        },
+        {
+          "id": "phev",
+          "label": "Enchufable"
+        },
+        {
+          "id": "ev",
+          "label": "Eléctrico"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "nByMode": {
+            "gas": 1,
+            "hybrid": 1,
+            "phev": 1
+          },
+          "id": "tank",
+          "name": "Tanque",
+          "modes": [
+            "gas",
+            "hybrid",
+            "phev"
+          ],
+          "explode": [
+            -0.08,
+            0.1,
+            -0.08
+          ],
+          "card": "Guarda la gasolina. Cuarenta litros contienen unos 350 kWh de energía química.",
+          "tech": "≈ 8,9 kWh por litro de gasolina",
+          "equivalent": "battery"
+        },
+        {
+          "n": 2,
+          "nByMode": {
+            "gas": 2,
+            "hybrid": 2,
+            "phev": 2
+          },
+          "id": "pump",
+          "name": "Bomba",
+          "modes": [
+            "gas",
+            "hybrid",
+            "phev"
+          ],
+          "explode": [
+            -0.04,
+            0.12,
+            -0.12
+          ],
+          "card": "Lleva la gasolina del tanque al motor. En 1908 bastaba la gravedad o la presión del tanque; hoy es eléctrica y va sumergida.",
+          "tech": "Varios bares de presión"
+        },
+        {
+          "n": 3,
+          "nByMode": {
+            "gas": 3,
+            "hybrid": 3,
+            "phev": 3
+          },
+          "id": "injection",
+          "name": "Inyección",
+          "modes": [
+            "gas",
+            "hybrid",
+            "phev"
+          ],
+          "explode": [
+            0,
+            0.2,
+            0
+          ],
+          "card": "Dosifica la gasolina que entra a cada cilindro. Ocupa el lugar del carburador de 1908.",
+          "tech": "Inyectores controlados por computadora",
+          "equivalent": "controller",
+          "see1908": "carburador"
+        },
+        {
+          "n": 4,
+          "nByMode": {
+            "gas": 4,
+            "hybrid": 4,
+            "phev": 4
+          },
+          "id": "engine",
+          "name": "Motor de combustión",
+          "modes": [
+            "gas",
+            "hybrid",
+            "phev"
+          ],
+          "explode": [
+            0.1,
+            0.14,
+            0
+          ],
+          "card": "Convierte la energía de la gasolina en giro con el ciclo de cuatro tiempos. La mayor parte se pierde como calor.",
+          "tech": "Cuatro cilindros en línea",
+          "equivalent": "emotor",
+          "see1908": "ciclo-de-cuatro-tiempos"
+        },
+        {
+          "n": 5,
+          "nByMode": {
+            "gas": 5,
+            "hybrid": 5,
+            "phev": 5
+          },
+          "id": "gearbox",
+          "name": "Caja de velocidades",
+          "modes": [
+            "gas",
+            "hybrid",
+            "phev"
+          ],
+          "explode": [
+            0,
+            0.08,
+            0.14
+          ],
+          "card": "Cambia la relación entre el giro del motor y el de las ruedas. En los híbridos suele ser un engranaje planetario.",
+          "tech": "5 a 8 velocidades en un coche de gasolina",
+          "equivalent": "transmission",
+          "see1908": "ciguenal-y-volante"
+        },
+        {
+          "n": 6,
+          "nByMode": {
+            "gas": 6,
+            "hybrid": 6,
+            "phev": 6
+          },
+          "id": "exhaust",
+          "name": "Escape",
+          "modes": [
+            "gas",
+            "hybrid",
+            "phev"
+          ],
+          "explode": [
+            0,
+            -0.04,
+            -0.14
+          ],
+          "card": "Lleva los gases quemados hacia atrás, a través del catalizador y el silenciador.",
+          "tech": "Catalizador de tres vías",
+          "see1908": "ciclo-de-cuatro-tiempos"
+        },
+        {
+          "n": 1,
+          "nByMode": {
+            "phev": 7,
+            "ev": 1
+          },
+          "id": "port",
+          "name": "Puerto de carga",
+          "modes": [
+            "phev",
+            "ev"
+          ],
+          "explode": [
+            -0.1,
+            0.1,
+            0.1
+          ],
+          "card": "Recibe la electricidad de la red. El cargador de a bordo la convierte en corriente directa para la batería.",
+          "tech": "Carga en casa: 3 a 11 kW",
+          "equivalent": "tank"
+        },
+        {
+          "n": 2,
+          "nByMode": {
+            "hybrid": 7,
+            "phev": 8,
+            "ev": 2
+          },
+          "id": "battery",
+          "name": "Batería",
+          "modes": [
+            "hybrid",
+            "phev",
+            "ev"
+          ],
+          "explode": [
+            0,
+            -0.1,
+            0.12
+          ],
+          "card": "Guarda la energía como electricidad. En el híbrido es pequeña y se carga sola al frenar; en el eléctrico ocupa todo el piso.",
+          "tech": "Híbrido ≈ 1 kWh · enchufable ≈ 10–20 kWh · eléctrico ≈ 50–100 kWh",
+          "equivalent": "tank"
+        },
+        {
+          "n": 3,
+          "nByMode": {
+            "hybrid": 8,
+            "phev": 9,
+            "ev": 3
+          },
+          "id": "controller",
+          "name": "Controlador de potencia",
+          "modes": [
+            "hybrid",
+            "phev",
+            "ev"
+          ],
+          "explode": [
+            0,
+            0.16,
+            0.06
+          ],
+          "card": "Decide cuánta corriente llega al motor según el acelerador, y la invierte al frenar para recargar la batería.",
+          "tech": "Inversor de corriente directa a alterna",
+          "equivalent": "injection"
+        },
+        {
+          "n": 4,
+          "nByMode": {
+            "hybrid": 9,
+            "phev": 10,
+            "ev": 4
+          },
+          "id": "emotor",
+          "name": "Motor eléctrico",
+          "modes": [
+            "hybrid",
+            "phev",
+            "ev"
+          ],
+          "explode": [
+            0.12,
+            0.1,
+            0.1
+          ],
+          "card": "Convierte la electricidad en giro con imanes y bobinas. Pierde mucho menos calor que un motor de combustión.",
+          "tech": "Eficiencia típica superior al 90 %",
+          "equivalent": "engine"
+        },
+        {
+          "n": 5,
+          "nByMode": {
+            "ev": 5
+          },
+          "id": "transmission",
+          "name": "Transmisión",
+          "modes": [
+            "ev"
+          ],
+          "explode": [
+            0.1,
+            0.06,
+            0.12
+          ],
+          "card": "Un solo juego de engranes reduce el giro del motor eléctrico para las ruedas; no hace falta cambiar de velocidad.",
+          "tech": "Una sola relación",
+          "equivalent": "gearbox"
+        }
+      ],
+      "flows": [
+        {
+          "id": "fuel",
+          "curve": [
+            [
+              -0.27,
+              0.1,
+              -0.06
+            ],
+            [
+              -0.15,
+              0.08,
+              -0.12
+            ],
+            [
+              0.06,
+              0.12,
+              -0.12
+            ],
+            [
+              0.2,
+              0.24,
+              -0.02
+            ],
+            [
+              0.2,
+              0.15,
+              0
+            ],
+            [
+              0.06,
+              0.1,
+              0
+            ],
+            [
+              0.26,
+              0.07,
+              0.17
+            ]
+          ],
+          "modes": [
+            "gas",
+            "hybrid",
+            "phev"
+          ],
+          "color": "ink-blue",
+          "count": 24,
+          "speed": 0.35
+        },
+        {
+          "id": "elec-ev",
+          "curve": [
+            [
+              -0.37,
+              0.13,
+              0.15
+            ],
+            [
+              -0.2,
+              0.06,
+              0.06
+            ],
+            [
+              0.02,
+              0.06,
+              0
+            ],
+            [
+              0.13,
+              0.13,
+              0
+            ],
+            [
+              0.26,
+              0.09,
+              0
+            ],
+            [
+              0.26,
+              0.07,
+              0.17
+            ]
+          ],
+          "modes": [
+            "ev"
+          ],
+          "color": "ink-blue",
+          "count": 24,
+          "speed": 0.35
+        },
+        {
+          "id": "elec-hyb",
+          "curve": [
+            [
+              -0.16,
+              0.09,
+              0.1
+            ],
+            [
+              -0.02,
+              0.16,
+              0.12
+            ],
+            [
+              0.08,
+              0.2,
+              0.12
+            ],
+            [
+              0.1,
+              0.1,
+              0.1
+            ],
+            [
+              0.26,
+              0.07,
+              0.17
+            ]
+          ],
+          "modes": [
+            "hybrid",
+            "phev"
+          ],
+          "color": "ink-blue",
+          "count": 16,
+          "speed": 0.35
+        },
+        {
+          "id": "charge",
+          "curve": [
+            [
+              -0.37,
+              0.13,
+              0.15
+            ],
+            [
+              -0.28,
+              0.1,
+              0.13
+            ],
+            [
+              -0.16,
+              0.09,
+              0.1
+            ]
+          ],
+          "modes": [
+            "phev"
+          ],
+          "color": "ink-blue",
+          "count": 8,
+          "speed": 0.35
+        }
+      ],
+      "tableRows": {
+        "0": [
+          "tank",
+          "battery"
+        ],
+        "1": [
+          "injection",
+          "controller"
+        ],
+        "2": [
+          "engine",
+          "emotor"
+        ],
+        "3": [
+          "exhaust"
+        ]
+      }
+    },
+    {
+      "id": "C-02",
+      "section": "a-donde-se-va-la-energia",
+      "title": "A dónde se va la energía",
+      "priority": "MVP",
+      "figure": {
+        "number": 10,
+        "svg": "figures/c-02.svg",
+        "caption": "Cien unidades de energía salen de cada fuente: azul llega a las ruedas, rojo se pierde como calor"
+      },
+      "instruction": "Cambia entre Ciudad y Carretera y toca una fila de la tabla para resaltar su coche",
+      "timeScale": "Cada coche emite 100 puntos por recorrido; la proporción azul es el punto medio del rango de la tabla",
+      "description": "Cuatro coches en miniatura a la misma escala: gasolina, híbrido, híbrido enchufable y eléctrico. De cada fuente salen cien puntos; los azules llegan a las ruedas y los rojos se desprenden como calor, en la proporción de la tabla del resumen.",
+      "modes": [
+        {
+          "id": "city",
+          "label": "Ciudad",
+          "default": true
+        },
+        {
+          "id": "highway",
+          "label": "Carretera"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "car-gas",
+          "name": "Gasolina",
+          "explode": [
+            -0.08,
+            0,
+            -0.08
+          ],
+          "card": "De cada 100 unidades de energía del tanque, la mayor parte sale como calor por el radiador y el escape.",
+          "tech": "Energía a las ruedas según fueleconomy.gov"
+        },
+        {
+          "n": 2,
+          "id": "car-hybrid",
+          "name": "Híbrido",
+          "explode": [
+            0.08,
+            0,
+            -0.08
+          ],
+          "card": "Apaga el motor de gasolina en los altos y recupera energía al frenar, por eso gana sobre todo en ciudad.",
+          "tech": "Energía a las ruedas según fueleconomy.gov"
+        },
+        {
+          "n": 3,
+          "id": "car-phev",
+          "name": "Híbrido enchufable",
+          "explode": [
+            -0.08,
+            0,
+            0.08
+          ],
+          "card": "Con la batería cargada recorre decenas de kilómetros como un eléctrico; con la batería agotada se comporta como un híbrido.",
+          "tech": "Cifra estimada a partir de las del eléctrico y del híbrido"
+        },
+        {
+          "n": 4,
+          "id": "car-ev",
+          "name": "Eléctrico",
+          "explode": [
+            0.08,
+            0,
+            0.08
+          ],
+          "card": "Pierde energía en la carga, en el motor y en los accesorios, pero mucho menos que un motor de combustión.",
+          "tech": "Medido desde el enchufe: no incluye las pérdidas de la planta generadora"
+        }
+      ],
+      "flows": [
+        {
+          "id": "to-wheels",
+          "curve": [
+            [
+              -0.2,
+              0.1,
+              0
+            ],
+            [
+              0.0,
+              0.12,
+              0
+            ],
+            [
+              0.2,
+              0.15,
+              0
+            ],
+            [
+              0.27,
+              0.07,
+              0.2
+            ]
+          ],
+          "modes": [
+            "city",
+            "highway"
+          ],
+          "color": "ink-blue",
+          "count": 100,
+          "speed": 0.4
+        },
+        {
+          "id": "losses",
+          "curve": [
+            [
+              -0.2,
+              0.1,
+              0
+            ],
+            [
+              0.0,
+              0.12,
+              0
+            ],
+            [
+              0.2,
+              0.2,
+              0
+            ],
+            [
+              0.22,
+              0.36,
+              -0.02
+            ],
+            [
+              0.24,
+              0.55,
+              -0.04
+            ]
+          ],
+          "modes": [
+            "city",
+            "highway"
+          ],
+          "color": "loss-red",
+          "count": 100,
+          "speed": 0.4
+        }
+      ],
+      "tableRows": {
+        "0": [
+          "car-gas"
+        ],
+        "1": [
+          "car-hybrid"
+        ],
+        "2": [
+          "car-phev"
+        ],
+        "3": [
+          "car-ev"
+        ]
+      }
+    },
+    {
+      "id": "C-03",
+      "section": "como-funciona-un-coche-electrico",
+      "title": "Cómo funciona un coche eléctrico",
+      "priority": "MVP",
+      "figure": {
+        "number": 11,
+        "svg": "figures/c-03.svg",
+        "caption": "Batería, controlador y motor-generador: al frenar, la energía regresa por el mismo camino"
+      },
+      "instruction": "Cambia a Frenar y mira cómo la energía regresa a la batería (4)",
+      "timeScale": "Flujo simbólico; la rueda gira unas 20 veces más lento que a 50 km/h",
+      "description": "Tren motriz de un coche eléctrico: la batería alimenta al controlador, que mueve al motor-generador unido a la rueda. Al acelerar, los puntos azules van de la batería a la rueda; al frenar, regresan de la rueda a la batería.",
+      "modes": [
+        {
+          "id": "accel",
+          "label": "Acelerar",
+          "default": true
+        },
+        {
+          "id": "brake",
+          "label": "Frenar"
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "wheel",
+          "name": "Rueda",
+          "explode": [
+            0.16,
+            0,
+            0
+          ],
+          "card": "Recibe el giro del motor por una reducción de engranes. Al frenar, su giro mueve al motor como generador.",
+          "tech": "Unos 700 giros por minuto a 50 km/h"
+        },
+        {
+          "n": 2,
+          "id": "motor",
+          "name": "Motor-generador",
+          "explode": [
+            0,
+            0.12,
+            0.08
+          ],
+          "card": "La misma máquina mueve el coche o, al frenar, genera electricidad. Ese frenado regenerativo recupera parte de la energía.",
+          "tech": "Eficiencia superior al 90 %",
+          "today": "En 1908 ya existían coches eléctricos, pero sin frenado regenerativo práctico."
+        },
+        {
+          "n": 3,
+          "id": "controller",
+          "name": "Controlador",
+          "explode": [
+            0,
+            0.16,
+            -0.06
+          ],
+          "card": "Convierte la corriente directa de la batería en la corriente alterna del motor y regula cuánta pasa.",
+          "tech": "Electrónica de potencia (inversor)"
+        },
+        {
+          "n": 4,
+          "id": "battery",
+          "name": "Batería",
+          "explode": [
+            -0.14,
+            -0.04,
+            0
+          ],
+          "card": "Cientos de celdas de iones de litio guardan la energía. Se carga en la red y, en parte, al frenar.",
+          "tech": "Eficiencia de carga del 84 % al 93 % según el DOE"
+        }
+      ],
+      "flows": [
+        {
+          "id": "drive",
+          "curve": [
+            [
+              -0.3,
+              0.09,
+              0
+            ],
+            [
+              -0.15,
+              0.15,
+              0
+            ],
+            [
+              -0.02,
+              0.15,
+              0
+            ],
+            [
+              0.12,
+              0.15,
+              0
+            ],
+            [
+              0.26,
+              0.15,
+              0
+            ]
+          ],
+          "modes": [
+            "accel"
+          ],
+          "color": "ink-blue",
+          "count": 24,
+          "speed": 0.45
+        },
+        {
+          "id": "regen",
+          "curve": [
+            [
+              0.26,
+              0.15,
+              0
+            ],
+            [
+              0.12,
+              0.15,
+              0
+            ],
+            [
+              -0.02,
+              0.15,
+              0
+            ],
+            [
+              -0.15,
+              0.15,
+              0
+            ],
+            [
+              -0.3,
+              0.09,
+              0
+            ]
+          ],
+          "modes": [
+            "brake"
+          ],
+          "color": "ink-blue",
+          "count": 24,
+          "speed": 0.45
+        }
+      ]
+    },
+    {
+      "id": "C-04",
+      "section": "como-funciona-un-hibrido",
+      "title": "Cómo funciona un híbrido",
+      "priority": "F2",
+      "figure": {
+        "number": 12,
+        "svg": "figures/c-04.svg",
+        "caption": "El engranaje planetario reparte la potencia del motor entre las ruedas y el generador"
+      },
+      "instruction": "Cambia entre En serie, En paralelo y División de potencia y sigue la bifurcación en el engranaje (2)",
+      "timeScale": "Flujo simbólico: cada punto es una parte igual de la energía",
+      "description": "Tren motriz híbrido: motor de gasolina, engranaje planetario, generador, motor eléctrico, batería y ruedas. Según el modo, la potencia va del motor al generador, directo a las ruedas o se divide en el engranaje planetario.",
+      "modes": [
+        {
+          "id": "series",
+          "label": "En serie"
+        },
+        {
+          "id": "parallel",
+          "label": "En paralelo"
+        },
+        {
+          "id": "split",
+          "label": "División de potencia",
+          "default": true
+        }
+      ],
+      "parts": [
+        {
+          "n": 1,
+          "id": "engine",
+          "name": "Motor de gasolina",
+          "explode": [
+            -0.12,
+            0.06,
+            0
+          ],
+          "card": "El mismo ciclo de cuatro tiempos de 1908, ajustado para trabajar casi siempre en su punto más eficiente.",
+          "tech": "Ciclo de cuatro tiempos",
+          "see1908": "ciclo-de-cuatro-tiempos"
+        },
+        {
+          "n": 2,
+          "id": "planetary",
+          "name": "Engranaje planetario",
+          "explode": [
+            0,
+            0.16,
+            0.08
+          ],
+          "card": "Un sol, varios planetas y una corona: reparte el giro del motor entre las ruedas y el generador en cualquier proporción.",
+          "tech": "Tres ejes en un solo juego de engranes"
+        },
+        {
+          "n": 3,
+          "id": "generator",
+          "name": "Generador",
+          "explode": [
+            0,
+            0.14,
+            -0.1
+          ],
+          "card": "Convierte parte del giro del motor en electricidad para el motor eléctrico o la batería.",
+          "tech": "También arranca el motor de gasolina"
+        },
+        {
+          "n": 4,
+          "id": "emotor",
+          "name": "Motor eléctrico",
+          "explode": [
+            0.08,
+            0.12,
+            0.08
+          ],
+          "card": "Mueve las ruedas solo o junto al motor de gasolina, y recupera energía al frenar.",
+          "tech": "Arranca el coche desde parado"
+        },
+        {
+          "n": 5,
+          "id": "battery",
+          "name": "Batería",
+          "explode": [
+            0,
+            -0.06,
+            0.16
+          ],
+          "card": "Batería pequeña que guarda la energía del frenado y la que sobra del generador.",
+          "tech": "Alrededor de 1 kWh"
+        },
+        {
+          "n": 6,
+          "id": "wheels",
+          "name": "Ruedas",
+          "explode": [
+            0.14,
+            0,
+            0
+          ],
+          "card": "Reciben la suma de la potencia mecánica del motor y la eléctrica del motor eléctrico.",
+          "tech": "Tracción delantera"
+        }
+      ],
+      "flows": [
+        {
+          "id": "s-eng-gen",
+          "curve": [
+            [
+              -0.3,
+              0.16,
+              0
+            ],
+            [
+              -0.18,
+              0.2,
+              -0.06
+            ],
+            [
+              -0.06,
+              0.24,
+              -0.14
+            ]
+          ],
+          "modes": [
+            "series"
+          ],
+          "color": "ink-blue",
+          "count": 10,
+          "speed": 0.45
+        },
+        {
+          "id": "s-gen-mot",
+          "curve": [
+            [
+              -0.06,
+              0.24,
+              -0.14
+            ],
+            [
+              0.05,
+              0.24,
+              -0.06
+            ],
+            [
+              0.14,
+              0.17,
+              0
+            ]
+          ],
+          "modes": [
+            "series"
+          ],
+          "color": "ink-blue",
+          "count": 10,
+          "speed": 0.45
+        },
+        {
+          "id": "s-gen-bat",
+          "curve": [
+            [
+              -0.06,
+              0.24,
+              -0.14
+            ],
+            [
+              0.0,
+              0.12,
+              0.06
+            ],
+            [
+              0.02,
+              0.06,
+              0.18
+            ]
+          ],
+          "modes": [
+            "series"
+          ],
+          "color": "ink-blue",
+          "count": 8,
+          "speed": 0.45
+        },
+        {
+          "id": "mot-wheels",
+          "curve": [
+            [
+              0.14,
+              0.17,
+              0
+            ],
+            [
+              0.26,
+              0.15,
+              0
+            ],
+            [
+              0.34,
+              0.1,
+              0.14
+            ]
+          ],
+          "modes": [
+            "series",
+            "parallel",
+            "split"
+          ],
+          "color": "ink-blue",
+          "count": 10,
+          "speed": 0.45
+        },
+        {
+          "id": "p-eng-wheels",
+          "curve": [
+            [
+              -0.3,
+              0.16,
+              0
+            ],
+            [
+              -0.06,
+              0.16,
+              0.04
+            ],
+            [
+              0.14,
+              0.12,
+              0.04
+            ],
+            [
+              0.34,
+              0.1,
+              0.14
+            ]
+          ],
+          "modes": [
+            "parallel"
+          ],
+          "color": "ink-blue",
+          "count": 16,
+          "speed": 0.45
+        },
+        {
+          "id": "p-bat-mot",
+          "curve": [
+            [
+              0.02,
+              0.06,
+              0.18
+            ],
+            [
+              0.08,
+              0.1,
+              0.1
+            ],
+            [
+              0.14,
+              0.17,
+              0
+            ]
+          ],
+          "modes": [
+            "parallel"
+          ],
+          "color": "ink-blue",
+          "count": 8,
+          "speed": 0.45
+        },
+        {
+          "id": "d-eng-pl",
+          "curve": [
+            [
+              -0.3,
+              0.16,
+              0
+            ],
+            [
+              -0.18,
+              0.16,
+              0
+            ],
+            [
+              -0.06,
+              0.16,
+              0
+            ]
+          ],
+          "modes": [
+            "split"
+          ],
+          "color": "ink-blue",
+          "count": 10,
+          "speed": 0.45
+        },
+        {
+          "id": "d-pl-wheels",
+          "curve": [
+            [
+              -0.06,
+              0.16,
+              0
+            ],
+            [
+              0.1,
+              0.13,
+              0.05
+            ],
+            [
+              0.34,
+              0.1,
+              0.14
+            ]
+          ],
+          "modes": [
+            "split"
+          ],
+          "color": "ink-blue",
+          "count": 10,
+          "speed": 0.45
+        },
+        {
+          "id": "d-pl-gen",
+          "curve": [
+            [
+              -0.06,
+              0.16,
+              0
+            ],
+            [
+              -0.06,
+              0.2,
+              -0.07
+            ],
+            [
+              -0.06,
+              0.24,
+              -0.14
+            ]
+          ],
+          "modes": [
+            "split"
+          ],
+          "color": "ink-blue",
+          "count": 6,
+          "speed": 0.45
+        },
+        {
+          "id": "d-gen-mot",
+          "curve": [
+            [
+              -0.06,
+              0.24,
+              -0.14
+            ],
+            [
+              0.05,
+              0.24,
+              -0.06
+            ],
+            [
+              0.14,
+              0.17,
+              0
+            ]
+          ],
+          "modes": [
+            "split"
+          ],
+          "color": "ink-blue",
+          "count": 6,
+          "speed": 0.45
+        }
+      ]
+    }
+  ]
+}

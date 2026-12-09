@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" font-family="Caveat, cursive"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d6a64" stroke-width="1.2"/></pattern></defs>
+<!-- base -->
+<path d="M120 380 L480 380 L480 396 L120 396 Z" fill="url(#h)"/>
+<!-- cylinder walls (cut) -->
+<path d="M220 120 h22 v200 h-22 z" fill="url(#h)"/><path d="M358 120 h22 v200 h-22 z" fill="url(#h)"/>
+<!-- head -->
+<path d="M200 96 h200 v24 h-200 z" fill="url(#h)"/>
+<!-- ports -->
+<path d="M90 70 h150 v26"/><path d="M90 92 h120"/><path d="M510 70 h-150 v26"/><path d="M510 92 h-120"/>
+<!-- valves -->
+<path d="M262 30 v74 M246 112 l16 -8 l16 8"/><path d="M338 30 v66 M322 104 l16 -8 l16 8"/>
+<!-- plug -->
+<path d="M292 40 h16 v56 h-16 z"/><path d="M300 96 v10"/>
+<!-- piston -->
+<path d="M244 170 h112 v60 h-112 z" fill="#fbfaf6"/><path d="M244 182 h112 M244 192 h112"/>
+<circle cx="300" cy="210" r="7"/>
+<!-- rod & crank -->
+<path d="M300 210 L330 320"/><circle cx="300" cy="330" r="46"/><circle cx="300" cy="330" r="8"/><circle cx="330" cy="320" r="9"/>
+<!-- mixture dots -->
+<g fill="#2b5aa8" stroke="none"><circle cx="120" cy="81" r="4"/><circle cx="150" cy="81" r="4"/><circle cx="180" cy="81" r="4"/><circle cx="230" cy="100" r="4"/><circle cx="262" cy="140" r="4"/></g>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="150" y="160">1</text></g><line x1="172" y1="152" x2="222" y2="165" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="420" y="205">2</text></g><line x1="418" y1="198" x2="356" y2="200" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="380" y="285">3</text></g><line x1="378" y1="278" x2="322" y2="285" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="380" y="360">4</text></g><line x1="378" y1="352" x2="345" y2="340" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="196" y="24">5</text></g><line x1="214" y1="24" x2="256" y2="34" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="392" y="24">6</text></g><line x1="388" y1="22" x2="344" y2="34" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="300" y="20">7</text></g><line x1="300" y1="24" x2="300" y2="38" stroke-width="1"/>
+</svg>

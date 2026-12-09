@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" font-family="Caveat, cursive"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d6a64" stroke-width="1.2"/></pattern></defs>
+<path d="M140 380 L460 380 L460 396 L140 396 Z" fill="url(#h)"/>
+<!-- port block (cut) -->
+<path d="M120 140 h140 v40 h-140 z" fill="url(#h)"/><path d="M340 140 h140 v40 h-140 z" fill="url(#h)"/>
+<path d="M120 200 h140 v20 h-140 z" fill="url(#h)"/><path d="M340 200 h140 v20 h-140 z" fill="url(#h)"/>
+<!-- seat -->
+<path d="M262 140 l14 -16 h48 l14 16"/>
+<!-- head cone (lifted) -->
+<path d="M262 118 l14 -16 h48 l14 16 z" fill="#fbfaf6"/>
+<!-- stem -->
+<path d="M294 118 v190 M306 118 v190"/>
+<!-- spring -->
+<path d="M282 228 l36 8 l-36 8 l36 8 l-36 8 l36 8 l-36 8 l36 8"/>
+<path d="M276 292 h48"/>
+<!-- cam -->
+<path d="M300 300 c40 0 60 20 60 46 c0 26 -28 44 -60 44 c-32 0 -60 -18 -60 -44 c0 -26 20 -46 60 -46 z" fill="#fbfaf6"/><circle cx="300" cy="350" r="8"/>
+<g fill="#2b5aa8" stroke="none"><circle cx="150" cy="190" r="4"/><circle cx="190" cy="190" r="4"/><circle cx="230" cy="186" r="4"/><circle cx="270" cy="160" r="4"/><circle cx="300" cy="96" r="4"/><circle cx="320" cy="70" r="4"/></g>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="400" y="360">1</text></g><line x1="396" y1="352" x2="360" y2="348" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="380" y="300">2</text></g><line x1="378" y1="294" x2="308" y2="290" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="196" y="260">3</text></g><line x1="214" y1="256" x2="280" y2="252" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="380" y="96">4</text></g><line x1="378" y1="92" x2="334" y2="108" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="196" y="120">5</text></g><line x1="214" y1="118" x2="262" y2="136" stroke-width="1"/>
+</svg>

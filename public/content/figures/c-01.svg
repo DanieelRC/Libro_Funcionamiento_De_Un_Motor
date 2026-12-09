@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" font-family="Caveat, cursive"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d6a64" stroke-width="1.2"/></pattern></defs>
+<path d="M70 300 h460 l-30 -20 h-400 z" fill="url(#h)"/>
+<path d="M90 280 h420 v-20 h-420 z"/>
+<circle cx="150" cy="300" r="34" fill="#fbfaf6"/><circle cx="450" cy="300" r="34" fill="#fbfaf6"/><circle cx="150" cy="300" r="8"/><circle cx="450" cy="300" r="8"/>
+<!-- gasoline half (top), electric half dashed -->
+<path d="M110 220 h80 v40 h-80 z"/><path d="M380 180 h90 v80 h-90 z"/><path d="M300 220 h60 v40 h-60 z"/>
+<path d="M240 240 h50 M200 240 h40" stroke-dasharray="4 6"/>
+<path d="M140 120 h320 v40 h-320 z" stroke-dasharray="7 6"/><path d="M405 120 v-30 h40 v30" stroke-dasharray="7 6"/>
+<g fill="#2b5aa8" stroke="none"><circle cx="210" cy="240" r="4"/><circle cx="250" cy="240" r="4"/><circle cx="330" cy="200" r="4"/><circle cx="410" cy="170" r="4"/><circle cx="450" cy="270" r="4"/></g>
+<g fill="#1d1b18" stroke="none" font-size="22"><text x="150" y="110">batería</text><text x="104" y="210">tanque</text><text x="390" y="172">motor</text></g>
+<path d="M150 210 C 160 180, 170 170, 180 162" stroke="#2b5aa8" stroke-dasharray="5 5" stroke-width="1.6"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="60" y="240">1</text></g><line x1="76" y1="236" x2="110" y2="240" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="530" y="170">4</text></g><line x1="528" y1="168" x2="470" y2="190" stroke-width="1"/>
+</svg>

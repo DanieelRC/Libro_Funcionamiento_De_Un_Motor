@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" font-family="Caveat, cursive"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d6a64" stroke-width="1.2"/></pattern></defs>
+<path d="M200 380 h200 v14 h-200 z" fill="url(#h)"/>
+<path d="M220 110 h22 v220 h-22 z" fill="url(#h)"/><path d="M358 110 h22 v220 h-22 z" fill="url(#h)"/>
+<path d="M220 90 h160 v20 h-160 z" fill="url(#h)"/>
+<path d="M214 130 h30 M214 150 h30 M214 170 h30 M356 130 h30 M356 150 h30 M356 170 h30" stroke-width="5"/>
+<path d="M150 240 h300" stroke-width="10"/><circle cx="300" cy="240" r="16" fill="#fbfaf6"/>
+<path d="M300 110 v-30 M292 80 h16"/>
+<path d="M440 150 c30 0 40 20 30 40 l-20 -8" stroke="#2b5aa8" stroke-width="1.6"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="120" y="330">1</text></g><line x1="136" y1="324" x2="220" y2="300" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="440" y="120">2</text></g><line x1="438" y1="128" x2="386" y2="150" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="470" y="250">3</text></g><line x1="466" y1="244" x2="450" y2="240" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="330" y="50">4</text></g><line x1="328" y1="56" x2="306" y2="78" stroke-width="1"/>
+</svg>

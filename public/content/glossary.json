@@ -1,0 +1,20 @@
+[
+ {"term":"Biela","def":"Barra que une el pistón con el cigüeñal y convierte el vaivén en giro."},
+ {"term":"Bujía","def":"Pieza que hace saltar la chispa que enciende la mezcla dentro del cilindro."},
+ {"term":"Carburador","def":"Aparato que mezcla aire y gasolina pulverizada; lo reemplazó la inyección electrónica."},
+ {"term":"Cárter","def":"Caja que sostiene el cigüeñal y guarda el aceite."},
+ {"term":"Carrera","def":"Recorrido del pistón de un extremo al otro del cilindro."},
+ {"term":"Cigüeñal","def":"Eje con codos que la biela hace girar."},
+ {"term":"Cojinete","def":"Soporte forrado de metal antifricción donde gira un eje."},
+ {"term":"Compresión","def":"Segundo tiempo: el pistón sube y aprieta la mezcla."},
+ {"term":"Controlador de potencia","def":"Electrónica que regula cuánta corriente pasa de la batería al motor eléctrico, y al revés al frenar."},
+ {"term":"Frenado regenerativo","def":"Uso del motor eléctrico como generador para recuperar energía al frenar."},
+ {"term":"Leva","def":"Disco con una joroba que, al girar, abre una válvula."},
+ {"term":"Lumbrera","def":"Agujero en la pared del cilindro de un motor de dos tiempos que el pistón tapa y destapa."},
+ {"term":"Mezcla","def":"Aire con gasolina pulverizada, lista para arder."},
+ {"term":"Muñón","def":"Tramo pulido del cigüeñal donde gira la cabeza de la biela."},
+ {"term":"Pistón","def":"Vaso que sube y baja dentro del cilindro y recibe el empuje de la explosión."},
+ {"term":"Válvula","def":"Disco de cabeza cónica que abre y cierra el paso de la mezcla o de los gases."},
+ {"term":"Volante","def":"Rueda pesada que guarda energía y hace parejo el giro del motor."},
+ {"term":"Engranaje planetario","def":"Juego de engranes que, en un híbrido, reparte la potencia del motor de gasolina entre las ruedas y el generador."}
+]

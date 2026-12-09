@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" font-family="Caveat, cursive"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d6a64" stroke-width="1.2"/></pattern></defs>
+<path d="M40 380 h520 v14 h-520 z" fill="url(#h)"/>
+<path d="M60 200 h110 v100 h-110 z" fill="#fbfaf6"/><path d="M70 200 v-20 h90 v20"/>
+<circle cx="240" cy="250" r="44" fill="#fbfaf6"/><circle cx="240" cy="250" r="14"/><circle cx="240" cy="222" r="10"/><circle cx="240" cy="278" r="10"/><circle cx="212" cy="250" r="10"/><circle cx="268" cy="250" r="10"/>
+<path d="M210 130 h60 v50 h-60 z" fill="#fbfaf6"/>
+<path d="M340 220 h70 v60 h-70 z" fill="#fbfaf6"/>
+<path d="M250 330 h120 v30 h-120 z" fill="url(#h)"/>
+<circle cx="500" cy="250" r="50" fill="#fbfaf6"/><circle cx="500" cy="250" r="12"/>
+<path d="M170 250 h26 M284 250 h56 M410 250 h40 M240 206 v-26"/>
+<path d="M300 210 C 300 160, 290 150, 270 150" stroke="#2b5aa8" stroke-width="1.8" stroke-dasharray="5 5"/>
+<g fill="#2b5aa8" stroke="none"><circle cx="184" cy="250" r="4"/><circle cx="310" cy="250" r="4"/><circle cx="430" cy="250" r="4"/><circle cx="240" cy="190" r="4"/></g>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="90" y="170">1</text></g><line x1="104" y1="166" x2="110" y2="180" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="200" y="330">2</text></g><line x1="204" y1="324" x2="222" y2="290" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="180" y="120">3</text></g><line x1="196" y1="124" x2="210" y2="140" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="360" y="200">4</text></g><line x1="372" y1="206" x2="376" y2="218" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="400" y="380">5</text></g><line x1="396" y1="374" x2="370" y2="350" stroke-width="1"/>
+<g fill="#1d1b18" stroke="none" font-size="26"><text x="560" y="190">6</text></g><line x1="556" y1="196" x2="536" y2="214" stroke-width="1"/>
+</svg>

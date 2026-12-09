@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Libro 3D interactivo: cómo funciona un motor de gasolina, un híbrido y un eléctrico." />
+    <meta name="theme-color" content="#2a1d14" />
+    <title>Cómo funciona un motor — libro 3D</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gl" tabindex="0" aria-label="Libro 3D. Usa las flechas para pasar página."></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="loader" class="screen" role="status" aria-live="polite">
+        <div class="box">
+          <h1>Preparando el libro…</h1>
+          <div class="loadbar"><div id="loadbar"></div></div>
+          <p id="loadmsg">Cargando tipografías</p>
+        </div>
+      </div>
+    </div>
+    <noscript>Este libro necesita JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
